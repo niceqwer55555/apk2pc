@@ -1041,7 +1041,9 @@ int wmain(int argc, wchar_t **argv) {
       return rc ? rc : 1;
     }
   }
-  free(w_pkg); free(w_id);
+  /* w_id aliases w_pkg when package is non-empty; never free the same pointer twice. */
+  if (w_id != w_pkg) free(w_id);
+  free(w_pkg);
 
   /* Step 2: keep Venture's Steam sync on, disable online lookup for pure offline use. */
   _snwprintf(params, MAXP - 1, L"settings set add-to-steam on");
