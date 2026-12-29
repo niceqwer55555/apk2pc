@@ -349,6 +349,35 @@ static void error_box(const char *msg) {
   free(w);
 }
 
+/* ----------------------- console-as-host / job control ------------------ */
+static HANDLE g_game_job = NULL;   /* job holding the game process tree */
+static HANDLE g_game_proc = NULL;  /* direct handle to the play process */
+static int g_hold_console = 0;     /* keep console open after normal exit */
+
+static void hold_console_on_exit(void) {
+  if (g_hold_console && g_console) {
+    fprintf(stdout, "\n--------------------------------------------------------\n");
+    fprintf(stdout, "游戏已结束。按任意键关闭此窗口，或直接点右上角 X 关闭。\n");
+    fflush(stdout);
+    getchar();
+  }
+}
+
+static BOOL WINAPI console_ctrl_handler(DWORD type) {
+  if (type == CTRL_CLOSE_EVENT || type == CTRL_C_EVENT || type == CTRL_BREAK_EVENT) {
+    /* Closing the console window terminates the whole game process tree. */
+    g_hold_console = 0; /* user is closing us: do not wait on atexit */
+    if (g_game_job) TerminateJobObject(g_game_job, 0);
+    if (g_game_proc) TerminateProcess(g_game_proc, 0);
+    if (g_console) {
+      fprintf(stdout, "\n已关闭控制台，正在结束游戏...\n");
+      fflush(stdout);
+    }
+    ExitProcess(0);
+  }
+  return FALSE;
+}
+
 /* ------------------------------- process -------------------------------- */
 static int run_process(const wchar_t *exe, const wchar_t *params, const wchar_t *log_file) {
   STARTUPINFOW si;
@@ -378,8 +407,10 @@ static int run_process(const wchar_t *exe, const wchar_t *params, const wchar_t 
   wchar_t child_cwd[MAXP];
   wcscpy_s(child_cwd, MAXP, exe);
   PathRemoveFileSpecW(child_cwd);
+  int use_job = (g_game_job != NULL);
+  DWORD flags = CREATE_NO_WINDOW | (use_job ? CREATE_SUSPENDED : 0);
   int ok = CreateProcessW(exe, cmd, NULL, NULL, hlog != INVALID_HANDLE_VALUE,
-                          CREATE_NO_WINDOW, NULL, child_cwd, &si, &pi);
+                          flags, NULL, child_cwd, &si, &pi);
   free(cmd);
   if (hlog != INVALID_HANDLE_VALUE) CloseHandle(hlog);
   if (!ok) {
@@ -389,6 +420,18 @@ static int run_process(const wchar_t *exe, const wchar_t *params, const wchar_t 
     free(u);
     log_line(msg);
     return -1;
+  }
+  if (use_job) {
+    /* Attach the whole game tree to the job, then start it. */
+    if (!AssignProcessToJobObject(g_game_job, pi.hProcess)) {
+      char msg[512];
+      _snprintf(msg, sizeof(msg) - 1, "AssignProcessToJobObject failed (GetLastError=%lu)",
+                (unsigned long)GetLastError());
+      msg[sizeof(msg) - 1] = 0;
+      log_line(msg);
+    }
+    g_game_proc = pi.hProcess;
+    ResumeThread(pi.hThread);
   }
   WaitForSingleObject(pi.hProcess, INFINITE);
   DWORD code = 1;
@@ -927,21 +970,8 @@ int wmain(int argc, wchar_t **argv) {
   wcscpy_s(dir, MAXP, self);
   PathRemoveFileSpecW(dir);
 
-  BundleInfo bi;
-  unsigned long long self_size = 0;
-  if (read_bundle_trailer(self, &bi, &self_size)) {
-    wchar_t cache[MAXP];
-    if (!extract_bundle(self, &bi, self_size, cache)) {
-      MessageBoxW(NULL, L"Failed to unpack the bundled runtime. Check free disk space.",
-                  L"APK2PC", MB_OK | MB_ICONERROR);
-      return 1;
-    }
-    wcscpy_s(g_base_dir, MAXP, cache);
-  } else {
-    wcscpy_s(g_base_dir, MAXP, dir);
-  }
-  path_join(g_log_path, MAXP, g_base_dir, L"launcher.log");
-
+  /* Parse arguments and open the console first, so even the first-run unpack
+   * shows visible progress and responds to closing the window. */
   int show_info = 0, check_only = 0, install_only = 0, add_steam = 0, no_steamvr = 0, dry_run = 0, no_prepare = 0;
   const wchar_t *venture_override = NULL;
   for (int i = 1; i < argc; ++i) {
@@ -966,13 +996,36 @@ int wmain(int argc, wchar_t **argv) {
     FILE *fp = NULL;
     freopen_s(&fp, "CONOUT$", "w", stdout);
     freopen_s(&fp, "CONOUT$", "w", stderr);
+    freopen_s(&fp, "CONIN$", "r", stdin);
     SetConsoleTitleW(L"APK2PC · 游戏启动器");
   }
   if (g_console) {
-    say("========================================================");
-    say("APK2PC 启动器已运行 · 正在准备游戏，请稍候...");
-    say("========================================================");
+    SetConsoleCtrlHandler(console_ctrl_handler, TRUE);
+    fprintf(stdout, "========================================================\n");
+    fprintf(stdout, "APK2PC 启动器已运行 · 正在准备游戏，请稍候...\n");
+    fprintf(stdout, "提示：关闭此窗口即可退出游戏。\n");
+    fprintf(stdout, "========================================================\n");
+    fflush(stdout);
   }
+
+  BundleInfo bi;
+  unsigned long long self_size = 0;
+  if (read_bundle_trailer(self, &bi, &self_size)) {
+    wchar_t cache[MAXP];
+    if (g_console) {
+      fprintf(stdout, "正在解压内置运行时（首次运行或程序更新后需解压约 1.2 GB，请稍候）...\n");
+      fflush(stdout);
+    }
+    if (!extract_bundle(self, &bi, self_size, cache)) {
+      MessageBoxW(NULL, L"Failed to unpack the bundled runtime. Check free disk space.",
+                  L"APK2PC", MB_OK | MB_ICONERROR);
+      return 1;
+    }
+    wcscpy_s(g_base_dir, MAXP, cache);
+  } else {
+    wcscpy_s(g_base_dir, MAXP, dir);
+  }
+  path_join(g_log_path, MAXP, g_base_dir, L"launcher.log");
 
   Config c;
   if (!load_config(g_base_dir, &c)) {
@@ -1021,6 +1074,12 @@ int wmain(int argc, wchar_t **argv) {
   if (!strcmp(c.framework, "hvr")) {
     error_box("This is a 32-bit Huawei VR (HVR) package. Offline PC conversion requires an arm64 Quest or OpenXR build.");
     return 1;
+  }
+
+  /* From here on we are really starting the game: keep the console up on exit. */
+  if (g_console && !g_hold_console) {
+    g_hold_console = 1;
+    atexit(hold_console_on_exit);
   }
 
   /* Step 1: offline import - no Meta account, no network. */
@@ -1086,11 +1145,22 @@ int wmain(int argc, wchar_t **argv) {
   _snwprintf(params, MAXP - 1, L"--offline play \"%s\" --as local", w_play_id);
   params[MAXP - 1] = 0;
   say("Launching '%s' in Venture without a Meta account...", c.app_name);
-  say("游戏已启动，画面将显示在 VR 头显中；此窗口可最小化，关闭它不会退出游戏。");
+  say("游戏运行中，画面将显示在 VR 头显中。关闭此控制台窗口即可结束游戏。");
   if (dry_run) { say("[dry-run] %s %s", venture, params); free(w_play_id); return 0; }
+  /* Create a kill-on-close job so closing the console ends the entire game tree. */
+  g_game_job = CreateJobObjectW(NULL, NULL);
+  if (g_game_job) {
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION jeli;
+    memset(&jeli, 0, sizeof(jeli));
+    jeli.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+    SetInformationJobObject(g_game_job, JobObjectExtendedLimitInformation, &jeli, sizeof(jeli));
+  }
+  if (g_console) SetConsoleTitleW(L"APK2PC · 游戏运行中（关闭此窗口可结束游戏）");
   DeleteFileW(log_game);
   rc = run_process(venture, params, log_game);
   free(w_play_id);
+  if (g_game_job) { CloseHandle(g_game_job); g_game_job = NULL; }
+  g_game_proc = NULL;
   if (rc != 0) {
     char *glog = read_all(log_game, NULL);
     int no_xr = glog && (strstr(glog, "OpenXR runtime is unavailable") ||
