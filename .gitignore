@@ -1,0 +1,16 @@
+# 转换产物与临时文件
+output/
+uploads/
+gui_preview.bmp
+*.apk
+*.obb
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 日志
+*.log
+
+# WorkBuddy 项目数据
+.workbuddy/

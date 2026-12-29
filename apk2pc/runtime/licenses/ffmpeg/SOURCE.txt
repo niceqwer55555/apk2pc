@@ -1,0 +1,9 @@
+FFmpeg 8.1.4, built with the configuration in venture-ffmpeg.json.
+
+The upstream source archive is attached to every Venture release
+as Venture-source-ffmpeg-8.1.4.tar.xz with FFmpeg's signature (.asc):
+https://github.com/Villagers654/Venture/releases
+
+SHA-256 8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac
+Upstream: https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz
+Apply video-decode.patch with patch -p1 in the extracted source tree before building.

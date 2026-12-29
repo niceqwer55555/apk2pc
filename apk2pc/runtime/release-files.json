@@ -1,0 +1,1451 @@
+{
+  "files": [
+    "android-2d-index.txt",
+    "avcodec-62.dll",
+    "avformat-62.dll",
+    "avutil-60.dll",
+    "eye-scale-titles.json",
+    "java/agent/venture-jvmti-agent.dll",
+    "java/android-32.hierarchy.tsv",
+    "java/asm/asm.jar",
+    "java/dex/classes/com/googlecode/d2j/asm/LdcOptimizeAdapter$1.class",
+    "java/dex/classes/com/googlecode/d2j/asm/LdcOptimizeAdapter.class",
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value$E0Expr.class",
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value$E1Expr.class",
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value$E2Expr.class",
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value$EnExpr.class",
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value$VT.class",
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value.class",
+    "java/dex/classes/com/venture/dex/ApkCache$1.class",
+    "java/dex/classes/com/venture/dex/ApkCache.class",
+    "java/dex/classes/com/venture/dex/Convert$1.class",
+    "java/dex/classes/com/venture/dex/Convert$2.class",
+    "java/dex/classes/com/venture/dex/Convert$LongStrings.class",
+    "java/dex/classes/com/venture/dex/Convert$SuperReceivers.class",
+    "java/dex/classes/com/venture/dex/Convert.class",
+    "java/dex/classes/com/venture/dex/ConvertMonitors$1.class",
+    "java/dex/classes/com/venture/dex/ConvertMonitors.class",
+    "java/dex/classes/com/venture/dex/ConvertOutput$Emit.class",
+    "java/dex/classes/com/venture/dex/ConvertOutput$Entries$Entry.class",
+    "java/dex/classes/com/venture/dex/ConvertOutput$Entries.class",
+    "java/dex/classes/com/venture/dex/ConvertOutput$Input.class",
+    "java/dex/classes/com/venture/dex/ConvertOutput.class",
+    "java/dex/classes/com/venture/dex/ConvertRegisters$1.class",
+    "java/dex/classes/com/venture/dex/ConvertRegisters$1Uses.class",
+    "java/dex/classes/com/venture/dex/ConvertRegisters$2.class",
+    "java/dex/classes/com/venture/dex/ConvertRegisters$Range.class",
+    "java/dex/classes/com/venture/dex/ConvertRegisters.class",
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$1.class",
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$2.class",
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$3.class",
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Interpreter.class",
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Request.class",
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Shift$1.class",
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Shift.class",
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Site.class",
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Synthetic.class",
+    "java/dex/classes/com/venture/dex/ConvertSuperInit.class",
+    "java/dex/classes/com/venture/dex/DexSurface.class",
+    "java/dex/classes/com/venture/dex/Hierarchy$1.class",
+    "java/dex/classes/com/venture/dex/Hierarchy$2.class",
+    "java/dex/classes/com/venture/dex/Hierarchy$3$1.class",
+    "java/dex/classes/com/venture/dex/Hierarchy$3.class",
+    "java/dex/classes/com/venture/dex/Hierarchy$4.class",
+    "java/dex/classes/com/venture/dex/Hierarchy$5$1.class",
+    "java/dex/classes/com/venture/dex/Hierarchy$5.class",
+    "java/dex/classes/com/venture/dex/Hierarchy$6.class",
+    "java/dex/classes/com/venture/dex/Hierarchy$7.class",
+    "java/dex/classes/com/venture/dex/Hierarchy$FrameResult.class",
+    "java/dex/classes/com/venture/dex/Hierarchy$Info.class",
+    "java/dex/classes/com/venture/dex/Hierarchy.class",
+    "java/dex/classes/com/venture/dex/Rewrite$1$1.class",
+    "java/dex/classes/com/venture/dex/Rewrite$1.class",
+    "java/dex/classes/com/venture/dex/Rewrite$2$1.class",
+    "java/dex/classes/com/venture/dex/Rewrite$2.class",
+    "java/dex/classes/com/venture/dex/Rewrite.class",
+    "java/dex/classes/com/venture/dex/Verify$Loader.class",
+    "java/dex/classes/com/venture/dex/Verify.class",
+    "java/dex/classes/com/venture/runtime/DirectBuffers$Release.class",
+    "java/dex/classes/com/venture/runtime/DirectBuffers.class",
+    "java/dex/classes/com/venture/runtime/GuestReflection.class",
+    "java/dex/classes/com/venture/runtime/MethodHooks.class",
+    "java/dex/classes/com/venture/runtime/NativeLoader.class",
+    "java/dex/classes/com/venture/runtime/NativeMethods.class",
+    "java/dex/classes/ready",
+    "java/dex/classes/translation-identity.json",
+    "java/dex/classes/venture-java-bridge.jar",
+    "java/dex2jar/lib/asm-tree-9.5.jar",
+    "java/dex2jar/lib/dex-ir-v2.4.jar",
+    "java/dex2jar/lib/dex-reader-api-v2.4.jar",
+    "java/dex2jar/lib/dex-reader-v2.4.jar",
+    "java/dex2jar/lib/dex-translator-v2.4.jar",
+    "java/dex2jar/LICENSE.txt",
+    "java/dex2jar/NOTICE.txt",
+    "java/jdk/bin/awt.dll",
+    "java/jdk/bin/fontmanager.dll",
+    "java/jdk/bin/freetype.dll",
+    "java/jdk/bin/java.dll",
+    "java/jdk/bin/java.exe",
+    "java/jdk/bin/javajpeg.dll",
+    "java/jdk/bin/javaw.exe",
+    "java/jdk/bin/jawt.dll",
+    "java/jdk/bin/jimage.dll",
+    "java/jdk/bin/jli.dll",
+    "java/jdk/bin/keytool.exe",
+    "java/jdk/bin/lcms.dll",
+    "java/jdk/bin/management.dll",
+    "java/jdk/bin/management_ext.dll",
+    "java/jdk/bin/mlib_image.dll",
+    "java/jdk/bin/msvcp140.dll",
+    "java/jdk/bin/net.dll",
+    "java/jdk/bin/nio.dll",
+    "java/jdk/bin/prefs.dll",
+    "java/jdk/bin/rmi.dll",
+    "java/jdk/bin/rmiregistry.exe",
+    "java/jdk/bin/server/jvm.dll",
+    "java/jdk/bin/syslookup.dll",
+    "java/jdk/bin/vcruntime140.dll",
+    "java/jdk/bin/vcruntime140_1.dll",
+    "java/jdk/bin/verify.dll",
+    "java/jdk/bin/zip.dll",
+    "java/jdk/conf/jaxp.properties",
+    "java/jdk/conf/logging.properties",
+    "java/jdk/conf/net.properties",
+    "java/jdk/conf/security/java.policy",
+    "java/jdk/conf/security/java.security",
+    "java/jdk/conf/security/policy/limited/default_local.policy",
+    "java/jdk/conf/security/policy/limited/default_US_export.policy",
+    "java/jdk/conf/security/policy/limited/exempt_local.policy",
+    "java/jdk/conf/security/policy/README.txt",
+    "java/jdk/conf/security/policy/unlimited/default_local.policy",
+    "java/jdk/conf/security/policy/unlimited/default_US_export.policy",
+    "java/jdk/conf/sound.properties",
+    "java/jdk/legal/java.base/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/java.base/aes.md",
+    "java/jdk/legal/java.base/asm.md",
+    "java/jdk/legal/java.base/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/java.base/c-libutl.md",
+    "java/jdk/legal/java.base/cldr.md",
+    "java/jdk/legal/java.base/icu.md",
+    "java/jdk/legal/java.base/LICENSE",
+    "java/jdk/legal/java.base/public_suffix.md",
+    "java/jdk/legal/java.base/siphash.md",
+    "java/jdk/legal/java.base/unicode.md",
+    "java/jdk/legal/java.base/wepoll.md",
+    "java/jdk/legal/java.base/zlib.md",
+    "java/jdk/legal/java.datatransfer/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/java.datatransfer/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/java.datatransfer/LICENSE",
+    "java/jdk/legal/java.desktop/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/java.desktop/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/java.desktop/colorimaging.md",
+    "java/jdk/legal/java.desktop/freetype.md",
+    "java/jdk/legal/java.desktop/giflib.md",
+    "java/jdk/legal/java.desktop/harfbuzz.md",
+    "java/jdk/legal/java.desktop/jpeg.md",
+    "java/jdk/legal/java.desktop/lcms.md",
+    "java/jdk/legal/java.desktop/libpng.md",
+    "java/jdk/legal/java.desktop/LICENSE",
+    "java/jdk/legal/java.desktop/mesa3d.md",
+    "java/jdk/legal/java.logging/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/java.logging/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/java.logging/LICENSE",
+    "java/jdk/legal/java.management/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/java.management/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/java.management/LICENSE",
+    "java/jdk/legal/java.net.http/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/java.net.http/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/java.net.http/LICENSE",
+    "java/jdk/legal/java.prefs/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/java.prefs/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/java.prefs/LICENSE",
+    "java/jdk/legal/java.rmi/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/java.rmi/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/java.rmi/LICENSE",
+    "java/jdk/legal/java.sql/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/java.sql/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/java.sql/LICENSE",
+    "java/jdk/legal/java.transaction.xa/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/java.transaction.xa/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/java.transaction.xa/LICENSE",
+    "java/jdk/legal/java.xml/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/java.xml/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/java.xml/bcel.md",
+    "java/jdk/legal/java.xml/dom.md",
+    "java/jdk/legal/java.xml/jcup.md",
+    "java/jdk/legal/java.xml/LICENSE",
+    "java/jdk/legal/java.xml/xalan.md",
+    "java/jdk/legal/java.xml/xerces.md",
+    "java/jdk/legal/jdk.charsets/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/jdk.charsets/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/jdk.charsets/LICENSE",
+    "java/jdk/legal/jdk.crypto.ec/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/jdk.crypto.ec/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/jdk.crypto.ec/LICENSE",
+    "java/jdk/legal/jdk.jsobject/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/jdk.jsobject/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/jdk.jsobject/LICENSE",
+    "java/jdk/legal/jdk.management/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/jdk.management/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/jdk.management/LICENSE",
+    "java/jdk/legal/jdk.unsupported/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/jdk.unsupported/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/jdk.unsupported/LICENSE",
+    "java/jdk/legal/jdk.xml.dom/ADDITIONAL_LICENSE_INFO",
+    "java/jdk/legal/jdk.xml.dom/ASSEMBLY_EXCEPTION",
+    "java/jdk/legal/jdk.xml.dom/LICENSE",
+    "java/jdk/lib/classlist",
+    "java/jdk/lib/fontconfig.bfc",
+    "java/jdk/lib/fontconfig.properties.src",
+    "java/jdk/lib/jrt-fs.jar",
+    "java/jdk/lib/jvm.cfg",
+    "java/jdk/lib/modules",
+    "java/jdk/lib/psfont.properties.ja",
+    "java/jdk/lib/psfontj2d.properties",
+    "java/jdk/lib/security/blocked.certs",
+    "java/jdk/lib/security/cacerts",
+    "java/jdk/lib/security/default.policy",
+    "java/jdk/lib/security/public_suffix_list.dat",
+    "java/jdk/lib/tzdb.dat",
+    "java/jdk/lib/tzmappings",
+    "java/jdk/NOTICE",
+    "java/jdk/release",
+    "java/jdk/venture-modules.txt",
+    "java/venture-java.exe",
+    "layoutlib.json",
+    "libEGL.dll",
+    "libGLESv2.dll",
+    "LICENSE",
+    "licenses/angle/LICENSE",
+    "licenses/angle/src/third_party/volk/LICENSE.md",
+    "licenses/angle/third_party/abseil-cpp/LICENSE",
+    "licenses/angle/third_party/astc-encoder/src/LICENSE.txt",
+    "licenses/angle/third_party/perfetto/LICENSE",
+    "licenses/angle/third_party/spirv-headers/src/LICENSE",
+    "licenses/angle/third_party/spirv-tools/src/LICENSE",
+    "licenses/angle/third_party/vulkan-headers/src/LICENSE.md",
+    "licenses/angle/third_party/vulkan_memory_allocator/LICENSE.txt",
+    "licenses/angle/third_party/zlib/LICENSE",
+    "licenses/angle/xxhash.txt",
+    "licenses/asm/LICENSE-9.5.txt",
+    "licenses/asm/LICENSE-9.8.txt",
+    "licenses/bionic.txt",
+    "licenses/boost_headers/LICENSE_1_0.txt",
+    "licenses/curl/COPYING",
+    "licenses/ffmpeg/dav1d.txt",
+    "licenses/ffmpeg/LGPL-2.1.txt",
+    "licenses/ffmpeg/nv-codec-headers.txt",
+    "licenses/ffmpeg/SOURCE.txt",
+    "licenses/ffmpeg/venture-ffmpeg.json",
+    "licenses/ffmpeg/video-decode.patch",
+    "licenses/fmt/LICENSE",
+    "licenses/freetype/bdflib.txt",
+    "licenses/freetype/docs/FTL.TXT",
+    "licenses/freetype/ft-hb-ft.txt",
+    "licenses/freetype/fthash.txt",
+    "licenses/freetype/LICENSE.TXT",
+    "licenses/freetype/NOTICE.txt",
+    "licenses/freetype/pcfread.txt",
+    "licenses/gfxstream/LICENSE",
+    "licenses/imgui/LICENSE.txt",
+    "licenses/kxml2.txt",
+    "licenses/llvm/clang-LICENSE.txt",
+    "licenses/llvm/LICENSE.txt",
+    "licenses/llvm/lld-LICENSE.txt",
+    "licenses/llvm/mingw-COPYING",
+    "licenses/llvm/mingw-COPYING.MinGW-w64-runtime.txt",
+    "licenses/llvm/mingw-COPYING.MinGW-w64.txt",
+    "licenses/llvm/mingw-COPYING.winpthreads.txt",
+    "licenses/llvm/mingw-COPYING.winstorecompat.txt",
+    "licenses/llvm-runtime/LICENSE.TXT",
+    "licenses/mcl/LICENSE",
+    "licenses/mimalloc/LICENSE",
+    "licenses/miniz/LICENSE",
+    "licenses/nanosvg/LICENSE.txt",
+    "licenses/nlohmann_json/LICENSE.MIT",
+    "licenses/openxr_sdk/LICENSE",
+    "licenses/robin_map/LICENSE",
+    "licenses/sdl3/LICENSE.txt",
+    "licenses/stb/LICENSE",
+    "licenses/THIRD_PARTY_NOTICES.md",
+    "licenses/unicode.txt",
+    "licenses/utf8proc/LICENSE.md",
+    "licenses/venture/0BSD.txt",
+    "licenses/venture/MIT.txt",
+    "licenses/venture_astcenc/LICENSE.txt",
+    "licenses/venture_vulkan_headers/LICENSES/Apache-2.0.txt",
+    "licenses/venture_vulkan_headers/LICENSES/MIT.txt",
+    "licenses/venture_xr_headers/LICENSE",
+    "licenses/venture_zlib_ng/LICENSE.md",
+    "licenses/webp/COPYING",
+    "licenses/webp/PATENTS",
+    "licenses/xbyak/COPYRIGHT",
+    "licenses/zlib/LICENSE",
+    "steam-portraits.json",
+    "swresample-6.dll",
+    "swscale-9.dll",
+    "venture-framework-2d.jar",
+    "venture-framework.jar",
+    "venture-java-bridge.jar",
+    "venture-runtime.exe",
+    "venture.exe"
+  ],
+  "metadata": {
+    "android-2d-index.txt": {
+      "bytes": 2069573,
+      "sha256": "a7c3dced652f9931147938d60ce29e6ee3a7c39849213f90be68326c0b50dbcf"
+    },
+    "avcodec-62.dll": {
+      "bytes": 9927680,
+      "sha256": "d69da156cab2a771733953b4ee1a203eca4dd069abce530380c6f459b4a1d61d"
+    },
+    "avformat-62.dll": {
+      "bytes": 682496,
+      "sha256": "bd7e4f7ee77070ef6d713948254a37c88f152267d1c83fa21ef9afdb4f5df34d"
+    },
+    "avutil-60.dll": {
+      "bytes": 1006592,
+      "sha256": "d1048f22486d0534844a2a7b6d07d23d2a963f816bbc472ea691ee340246b2da"
+    },
+    "eye-scale-titles.json": {
+      "bytes": 10730,
+      "sha256": "b7eced89c7468d14b9dc72864bc6fe8ba4f668be207c075dc0fe00f3713bc0e5"
+    },
+    "java/agent/venture-jvmti-agent.dll": {
+      "bytes": 244736,
+      "sha256": "8c684753fef42d4a0deaf4db5362675138421802fd60c301238d1234f6b1d567"
+    },
+    "java/android-32.hierarchy.tsv": {
+      "bytes": 268305,
+      "sha256": "baa2f2d1b57ee71d640786901b13e77ef308500dc5fd7ea9cd532f13726d8e1e"
+    },
+    "java/asm/asm.jar": {
+      "bytes": 126113,
+      "sha256": "876eab6a83daecad5ca67eb9fcabb063c97b5aeb8cf1fca7a989ecde17522051"
+    },
+    "java/dex/classes/com/googlecode/d2j/asm/LdcOptimizeAdapter$1.class": {
+      "bytes": 760,
+      "sha256": "d21785ad46b31ca263eefd4b5bd8a31509d6b283598ca224bc3d2f09f80db104"
+    },
+    "java/dex/classes/com/googlecode/d2j/asm/LdcOptimizeAdapter.class": {
+      "bytes": 2332,
+      "sha256": "42ddbe81040f6f6b8d22bf7cd4714452e8e30467b4f90282e141347999fefbd0"
+    },
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value$E0Expr.class": {
+      "bytes": 759,
+      "sha256": "964b3f2a6c1d1c377d139815b8a2eefd9efe278645d60b7a522cf649112eef7c"
+    },
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value$E1Expr.class": {
+      "bytes": 1091,
+      "sha256": "48931cb74ad6f0e3f3f419c88587d3a9b865b77cb3beb6ffe2905411c4c4c975"
+    },
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value$E2Expr.class": {
+      "bytes": 1279,
+      "sha256": "19cfdc67a00a023e351755c80223f20537950c156f8572e42be02508f5a35934"
+    },
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value$EnExpr.class": {
+      "bytes": 1601,
+      "sha256": "23003869e77c8c97effeb3624f4f5d8afdb1a46e6f0b1eb342b6096465a13eb5"
+    },
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value$VT.class": {
+      "bytes": 4566,
+      "sha256": "6b4a7dffcbe751656679863ad9fd90ef86821f4ac205ad98868b13ccb737d19d"
+    },
+    "java/dex/classes/com/googlecode/dex2jar/ir/expr/Value.class": {
+      "bytes": 2187,
+      "sha256": "98d130be2a75290d22b057a77e6a074acbf6adddda8a874b3a713d2fda6661cb"
+    },
+    "java/dex/classes/com/venture/dex/ApkCache$1.class": {
+      "bytes": 1528,
+      "sha256": "48308eda5f061d1c9f73a707acf562604845d9b6d61b462cd7860d37431b20b0"
+    },
+    "java/dex/classes/com/venture/dex/ApkCache.class": {
+      "bytes": 44610,
+      "sha256": "1482cc3886af0bf0d30095e8528d22154c9a7564972d113d6885acb487b6a991"
+    },
+    "java/dex/classes/com/venture/dex/Convert$1.class": {
+      "bytes": 1904,
+      "sha256": "3b25251ff60775b3c09a186e268806dbc457caf6500f66a98f09bc0ee71cf9f9"
+    },
+    "java/dex/classes/com/venture/dex/Convert$2.class": {
+      "bytes": 3199,
+      "sha256": "07d5b44b06c2f9ee7e52ce9d3d7fbdc0d0577391f1a6b04927b439adb2ab258d"
+    },
+    "java/dex/classes/com/venture/dex/Convert$LongStrings.class": {
+      "bytes": 1565,
+      "sha256": "63fd8ea6bc92774a970af0562f3eaac5efd9fdebea60c24b807e3bb40c9e982c"
+    },
+    "java/dex/classes/com/venture/dex/Convert$SuperReceivers.class": {
+      "bytes": 2724,
+      "sha256": "a402c78715cf538eb0d6fd44100320a744fd7e08874094a3630bcab9b4fb93d2"
+    },
+    "java/dex/classes/com/venture/dex/Convert.class": {
+      "bytes": 6427,
+      "sha256": "843be76dda6889732f4fa575840ac505366da3c362ae5934e63afe50d2542625"
+    },
+    "java/dex/classes/com/venture/dex/ConvertMonitors$1.class": {
+      "bytes": 1199,
+      "sha256": "38311ed97ce934c4985431bec01997e47159efe8a3d16f95ce457c7440088e66"
+    },
+    "java/dex/classes/com/venture/dex/ConvertMonitors.class": {
+      "bytes": 4522,
+      "sha256": "b7808f003e06594f93c250bd0269226f0c2381d9a519759747ce5fa89236ebfb"
+    },
+    "java/dex/classes/com/venture/dex/ConvertOutput$Emit.class": {
+      "bytes": 558,
+      "sha256": "b39fd4f38071659732db78134e1f75039db6bcbf1fafe16436ff73861d73e026"
+    },
+    "java/dex/classes/com/venture/dex/ConvertOutput$Entries$Entry.class": {
+      "bytes": 1493,
+      "sha256": "8b63221eef691e4cba4a7f0746845d1c63f806146317d79ab0ad6b39f263ac2b"
+    },
+    "java/dex/classes/com/venture/dex/ConvertOutput$Entries.class": {
+      "bytes": 4724,
+      "sha256": "65cc110062038aff820ff538af4e87736c65e9e24b2208ed1c6ce20077d8e4d6"
+    },
+    "java/dex/classes/com/venture/dex/ConvertOutput$Input.class": {
+      "bytes": 1454,
+      "sha256": "b74c3b83efd0ac4ed7bce401b52b32ffff9fadd90ddd00d2aea43d025eb78ef6"
+    },
+    "java/dex/classes/com/venture/dex/ConvertOutput.class": {
+      "bytes": 5509,
+      "sha256": "8d3a037dcee5766faa2407de200d14253e8674269e5025209cee1c5415317d23"
+    },
+    "java/dex/classes/com/venture/dex/ConvertRegisters$1.class": {
+      "bytes": 2790,
+      "sha256": "2ff67e14aaaff699467b577de10fd1f64ef32c7df903fdd9e9a5936100dd1f7a"
+    },
+    "java/dex/classes/com/venture/dex/ConvertRegisters$1Uses.class": {
+      "bytes": 1624,
+      "sha256": "bbba5882dd4b316e807332948b82c1d746d1566393bc49f0975d3b56b1ca102c"
+    },
+    "java/dex/classes/com/venture/dex/ConvertRegisters$2.class": {
+      "bytes": 877,
+      "sha256": "4065116bdf4a3413f1491cfbfb765bdbafe5caaa6d7bdadeb6faa9b128093002"
+    },
+    "java/dex/classes/com/venture/dex/ConvertRegisters$Range.class": {
+      "bytes": 894,
+      "sha256": "ab765675eab66d40315729353eae640fa02d486696a187f640be2d8e84715a51"
+    },
+    "java/dex/classes/com/venture/dex/ConvertRegisters.class": {
+      "bytes": 11214,
+      "sha256": "8f2a3a96071d56ca10f20d4bd1322d7848df05cf50558aaf4e9da1f430dfa086"
+    },
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$1.class": {
+      "bytes": 425,
+      "sha256": "5245e08d14f0a7e018ddc88d1d4af29ab981365302e181d9106ef5502af549f8"
+    },
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$2.class": {
+      "bytes": 422,
+      "sha256": "1bc88e258038bc9fcf08626c907d2010d39b034ac1fca702b2a1904d77692e23"
+    },
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$3.class": {
+      "bytes": 2105,
+      "sha256": "ccb5c81213cb2a4f325e1fbeea3dc4dee4e85b6ceb86ceaa6f0e24d973b22954"
+    },
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Interpreter.class": {
+      "bytes": 1756,
+      "sha256": "ca0da6608f8f8a5e6597186ca3262e949b7f58d4b65b5d46bde22db71df63ee0"
+    },
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Request.class": {
+      "bytes": 1832,
+      "sha256": "76233772e24a45eb77565fcb43fd1962faef6b855eb29d1f4e03f0d6a73ce9dc"
+    },
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Shift$1.class": {
+      "bytes": 1139,
+      "sha256": "4d86577ba22f295b6e2285fd48cef36fe46c496d64723d2c26e4f636bb2112c7"
+    },
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Shift.class": {
+      "bytes": 3152,
+      "sha256": "3a37cc5f1bbfb3963429f3350e3fd03c162dc3df1e47c552e3cc1acc5d0323b7"
+    },
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Site.class": {
+      "bytes": 1573,
+      "sha256": "60148db0dfeadf5e231df21e6926ea60b441e6674f12afba0ba61f94e0ba66e2"
+    },
+    "java/dex/classes/com/venture/dex/ConvertSuperInit$Synthetic.class": {
+      "bytes": 1845,
+      "sha256": "8e57ff7bb958563af9c09c490e9fc28171e60ed4358b6b8ff897ccb9cd6855d4"
+    },
+    "java/dex/classes/com/venture/dex/ConvertSuperInit.class": {
+      "bytes": 16733,
+      "sha256": "6bdeacffc1d9855777e4f7ebbb38e569dca00d1ea59957a08aa6e9cf68089c82"
+    },
+    "java/dex/classes/com/venture/dex/DexSurface.class": {
+      "bytes": 12091,
+      "sha256": "fde2e0cf6bc6d1b7a61ad50c0454bbac6087b5d0b83ddbb1c2ea739d898363f7"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy$1.class": {
+      "bytes": 1377,
+      "sha256": "12e3e96ffe4bb32489e4083b7bc001601affaaa171597202752436793dff762d"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy$2.class": {
+      "bytes": 737,
+      "sha256": "81f084b82a8fba3ebc9936f2f3d4d493fd6ecb1d9efb373d8692b37aa69301c6"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy$3$1.class": {
+      "bytes": 1727,
+      "sha256": "80a07af69a1796727a3a9e15a2638efbbd82c9dc86a8dd90aefd51a7bcb7d3e6"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy$3.class": {
+      "bytes": 1067,
+      "sha256": "d8c68c79a7021d0f0ebd34a2e12950b567682defb053ebc1d131ab4062dc6e86"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy$4.class": {
+      "bytes": 653,
+      "sha256": "faed58177dc3ac18ce36cfac16723820b1a084f0badcff84f0eb7f8d9e75c203"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy$5$1.class": {
+      "bytes": 3068,
+      "sha256": "624fdb292f20591affda372573dd73faef0366b585f486cf55e33d5dda187b82"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy$5.class": {
+      "bytes": 1681,
+      "sha256": "f59c49e9b25c5a9cd2b8acb5d8ac1b085cdf85c819127522ee6cf02e869ecdbb"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy$6.class": {
+      "bytes": 652,
+      "sha256": "3bdd22ab73ce2fba394cb964b3223e12bc8df9a0ac41a7b110745dbfa5ba19f0"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy$7.class": {
+      "bytes": 1918,
+      "sha256": "0b07e2ed5f0bd3e8521085e35385dfb7c4589d4328c075f9c6e9576b400ac6f8"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy$FrameResult.class": {
+      "bytes": 1599,
+      "sha256": "6bf5e42ba8e332b6957dcd9f6e5ef9cc36caf5dbc107a02286875bb6eeeb3776"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy$Info.class": {
+      "bytes": 1731,
+      "sha256": "bdb44f6fbdd4f1284465ce596858ef1317671035bfa6961444a59dc84d39f7a3"
+    },
+    "java/dex/classes/com/venture/dex/Hierarchy.class": {
+      "bytes": 10240,
+      "sha256": "62bab1ff648c78073393410901913b50688d8dea0cfe657e93c4f32277284fd7"
+    },
+    "java/dex/classes/com/venture/dex/Rewrite$1$1.class": {
+      "bytes": 1670,
+      "sha256": "f57da07f3d5549b909e7ffe43ff01cd92b0aa99b8e6a20033b873546cbc8ee9a"
+    },
+    "java/dex/classes/com/venture/dex/Rewrite$1.class": {
+      "bytes": 1037,
+      "sha256": "c9d7e8726a0b61ec7ac34acfbe22cb90eec1e123579394b9c10049a108cc9ecb"
+    },
+    "java/dex/classes/com/venture/dex/Rewrite$2$1.class": {
+      "bytes": 9175,
+      "sha256": "3b69b173534e402ab409d433c41293148fd8aa7c75814f1e6f8da4bd4c12708e"
+    },
+    "java/dex/classes/com/venture/dex/Rewrite$2.class": {
+      "bytes": 2543,
+      "sha256": "86f71859a1f55b6f96701751a29c6b7be45af89595cd308d5402818b5578bbbf"
+    },
+    "java/dex/classes/com/venture/dex/Rewrite.class": {
+      "bytes": 7352,
+      "sha256": "00875f882b5096d7947baeeac0deafc43ef6471ab9dee4b6a1f58594c4623c12"
+    },
+    "java/dex/classes/com/venture/dex/Verify$Loader.class": {
+      "bytes": 2467,
+      "sha256": "b57e7a8d3bc7ab35dd04abc5dff1c2c4f2799d9bf3ba766f7e11b70503683856"
+    },
+    "java/dex/classes/com/venture/dex/Verify.class": {
+      "bytes": 5602,
+      "sha256": "bded3de951716e043d68dc365c672526b50f196f22b77a363c786fd65d2f1ff8"
+    },
+    "java/dex/classes/com/venture/runtime/DirectBuffers$Release.class": {
+      "bytes": 511,
+      "sha256": "50232a6de197982a713b409a903538240b8a511bfa84ef7fb6e6e47159202985"
+    },
+    "java/dex/classes/com/venture/runtime/DirectBuffers.class": {
+      "bytes": 2492,
+      "sha256": "d5419e3518e02c7cb532d201b21551a333c55b420497855fed0c500d9c4889e6"
+    },
+    "java/dex/classes/com/venture/runtime/GuestReflection.class": {
+      "bytes": 5248,
+      "sha256": "58fdcc9fca251d244baeb54fac6e4f0f010a967d6d7820e134e0e0ae1a29b86c"
+    },
+    "java/dex/classes/com/venture/runtime/MethodHooks.class": {
+      "bytes": 447,
+      "sha256": "7c95f21ca8dc96df5fffa71d0a3f9aa85f192d6dacd19a25319c24facb39d9d0"
+    },
+    "java/dex/classes/com/venture/runtime/NativeLoader.class": {
+      "bytes": 7715,
+      "sha256": "d6ecc383d8048ddb25a1502465348f6f91f5b50eec41d018ac66c6a33e4d7d3c"
+    },
+    "java/dex/classes/com/venture/runtime/NativeMethods.class": {
+      "bytes": 4981,
+      "sha256": "e607a6d22455f90057878e2d770c67c75a8ec5c8bedc6328655ce7a83f972986"
+    },
+    "java/dex/classes/ready": {
+      "bytes": 64,
+      "sha256": "4f469e0a0d3693de3fb6c3fff66fab8c31a335ec127ee3f0bc97d7891e4cf184"
+    },
+    "java/dex/classes/translation-identity.json": {
+      "bytes": 4674,
+      "sha256": "d48bae09bcef42550c0279499e25467a8c046373938292e905985ae8aed55e89"
+    },
+    "java/dex/classes/venture-java-bridge.jar": {
+      "bytes": 11824,
+      "sha256": "3529ee7ca2a08aad34118c16ee2eb648f8bf6b7a02bb294636c115349b91ad87"
+    },
+    "java/dex2jar/lib/asm-tree-9.5.jar": {
+      "bytes": 51944,
+      "sha256": "3c33a648191079aeaeaeb7c19a49b153952f9e40fe86fbac5205554ddd9acd94"
+    },
+    "java/dex2jar/lib/dex-ir-v2.4.jar": {
+      "bytes": 235836,
+      "sha256": "1e715a5bedd11cfaa53702976acf6bdb1f6b749fc03f998125cf5488964b1192"
+    },
+    "java/dex2jar/lib/dex-reader-api-v2.4.jar": {
+      "bytes": 78177,
+      "sha256": "16ffb4756fa363d9728f22a113a429933f8a9ba2ff345c14f7ff2eea444ee167"
+    },
+    "java/dex2jar/lib/dex-reader-v2.4.jar": {
+      "bytes": 72648,
+      "sha256": "8a02e63f394c4a60b8c7947fdc03cf91ca6e2843fb12475e5c87896bd3551481"
+    },
+    "java/dex2jar/lib/dex-translator-v2.4.jar": {
+      "bytes": 120533,
+      "sha256": "fb64bbf0eb9b37031ddeb78803d48f0826ce057cb251d28aa50e7b601a0f6f8c"
+    },
+    "java/dex2jar/LICENSE.txt": {
+      "bytes": 11562,
+      "sha256": "f2ffa5942b316849be283deaeb2912e2e5b5b17e91012bede8210210ff3e91e7"
+    },
+    "java/dex2jar/NOTICE.txt": {
+      "bytes": 384,
+      "sha256": "ae624867ea43c86c34d2ee37478194cafcf235309472dfdffa33f7c0f612dbe7"
+    },
+    "java/jdk/bin/awt.dll": {
+      "bytes": 1474560,
+      "sha256": "c2c912faac82c972327d106dd2094b1cec1ba9beb7f70fd8530ac3f0b0bc50d4"
+    },
+    "java/jdk/bin/fontmanager.dll": {
+      "bytes": 1019904,
+      "sha256": "bbb1b489972361b7622121d703bd4bfd1802bec769dfc49f0c3f10796d036e83"
+    },
+    "java/jdk/bin/freetype.dll": {
+      "bytes": 550400,
+      "sha256": "714605f6be2b003a53b97646a8adf219779febf030d01ede3e5d0497e432aa7b"
+    },
+    "java/jdk/bin/java.dll": {
+      "bytes": 112128,
+      "sha256": "da5de9b8cd5965b6614a96e82f33eec0ae807354aa27f6a90e5d977bfa93bfb8"
+    },
+    "java/jdk/bin/java.exe": {
+      "bytes": 39936,
+      "sha256": "c9fd2f4f6f2e15233c41e1d23a20f0338e6ec8e629f6486c048ec399bf4ddbd2"
+    },
+    "java/jdk/bin/javajpeg.dll": {
+      "bytes": 170496,
+      "sha256": "6ca17180174b31233a8228b95eced1106158c029777ccfcda2bf56f200379892"
+    },
+    "java/jdk/bin/javaw.exe": {
+      "bytes": 39936,
+      "sha256": "7fbe8e794559389e1d66575754a993f87d29bad532f4e2610856a5f04ae1b120"
+    },
+    "java/jdk/bin/jawt.dll": {
+      "bytes": 11264,
+      "sha256": "121624cf4f0195d330bb9cd6b77117cf47e60d2910379c33fdc245f2dec1d1f0"
+    },
+    "java/jdk/bin/jimage.dll": {
+      "bytes": 24064,
+      "sha256": "1266087668a3163b11dfad124e43657f70382dc218141115721eead67cd9c45e"
+    },
+    "java/jdk/bin/jli.dll": {
+      "bytes": 79360,
+      "sha256": "c6ab0f547e156abf67b728fa12c9267bd9b31ea0806231686af2074d816179a8"
+    },
+    "java/jdk/bin/keytool.exe": {
+      "bytes": 14336,
+      "sha256": "b0edcc5b3f0a7d9bb6f74767f91903dfe9cc780a2a743f36332f41d460ee0059"
+    },
+    "java/jdk/bin/lcms.dll": {
+      "bytes": 250368,
+      "sha256": "74f255ea23e06420133db9b30beb983ea375d582aa88f9b4888e0ed104bbfe38"
+    },
+    "java/jdk/bin/management.dll": {
+      "bytes": 19456,
+      "sha256": "191e8dd20379b781a6a49a1ff2572a395dcbe9800819ebdb0f3b7420b4c4b652"
+    },
+    "java/jdk/bin/management_ext.dll": {
+      "bytes": 26112,
+      "sha256": "e72a46f0e5e850b39d480a3ec68b555c7a9d6cf9696afc2863b9ced8c2d5d0bc"
+    },
+    "java/jdk/bin/mlib_image.dll": {
+      "bytes": 510976,
+      "sha256": "230eb8dcf7fd9e2f690b9cc928ea26d02d81f669b4c25168f544d6f182560b7b"
+    },
+    "java/jdk/bin/msvcp140.dll": {
+      "bytes": 554496,
+      "sha256": "24d86eacab89e8fa66c914782cfd3c7ca31f369c16c9a97edbb5c33d07021134"
+    },
+    "java/jdk/bin/net.dll": {
+      "bytes": 49664,
+      "sha256": "40ee45e9586c3816ef38ddf8043c0c770f015bcf75fd10d8a47c7a6bef454824"
+    },
+    "java/jdk/bin/nio.dll": {
+      "bytes": 70144,
+      "sha256": "007d28315f824387911fcfe09b9943aabb7209f5732db10a0eecdbdd50e9f0db"
+    },
+    "java/jdk/bin/prefs.dll": {
+      "bytes": 15360,
+      "sha256": "923b6592f064291ef637215feeaefc07ba622a116332a3ae914aae2305ab6261"
+    },
+    "java/jdk/bin/rmi.dll": {
+      "bytes": 10752,
+      "sha256": "ba7f991b937ea49fb2f924aa36553f0d1e92efceefc7c9328c5b4014cd25a98e"
+    },
+    "java/jdk/bin/rmiregistry.exe": {
+      "bytes": 14336,
+      "sha256": "293c540a0bce13449bb99b5c9faa52a9426ca1826bcb144785bd8ddb3d317889"
+    },
+    "java/jdk/bin/server/jvm.dll": {
+      "bytes": 13909504,
+      "sha256": "d405300f31f5ed7bda0c70c3f683f86eb12d342b838b6913ea9e4bbfdb8fe957"
+    },
+    "java/jdk/bin/syslookup.dll": {
+      "bytes": 18432,
+      "sha256": "5192ef0a814e069ab69515b5eecd4e7d5e91f93daafca3636068947ca8800eed"
+    },
+    "java/jdk/bin/vcruntime140.dll": {
+      "bytes": 99328,
+      "sha256": "85540c561ecce6204eaaa2233b7a7f730d396ddb3ce4cb3f50366971900a2f02"
+    },
+    "java/jdk/bin/vcruntime140_1.dll": {
+      "bytes": 29184,
+      "sha256": "a8712fd7fcf0d417c06cbbe7d061e63133d098ed2f4af2eeb51c613281fef144"
+    },
+    "java/jdk/bin/verify.dll": {
+      "bytes": 44544,
+      "sha256": "9969e82f78e4b102d01dc354e18aea293e1c943c5331afa4e280706f45bee61f"
+    },
+    "java/jdk/bin/zip.dll": {
+      "bytes": 76800,
+      "sha256": "a5fea468510379523735761315f6b841d680f4aa0d62e8fb00c4e0668d846857"
+    },
+    "java/jdk/conf/jaxp.properties": {
+      "bytes": 7302,
+      "sha256": "7d95c49465d0c836d608d02856d3b097934dfb5dc4bd2279affaf337d045b708"
+    },
+    "java/jdk/conf/logging.properties": {
+      "bytes": 2732,
+      "sha256": "b62d2733ab99556b108a1951d894c5a8d76b1ac7a00c02c388f9eb9be046c56f"
+    },
+    "java/jdk/conf/net.properties": {
+      "bytes": 7504,
+      "sha256": "56dd1f6095c189c1052f6baa32e457efc09de4832e19cdb82bb236dc8abfee9f"
+    },
+    "java/jdk/conf/security/java.policy": {
+      "bytes": 2294,
+      "sha256": "d51bcab7ed301caeff3779a5e777e6019864cecee5e2abc102ef991b0de77af2"
+    },
+    "java/jdk/conf/security/java.security": {
+      "bytes": 73067,
+      "sha256": "7eff0eef66774d0c6a07f6c69fae02d8a7dff9b2ef3d7751af9af87a4dda33e6"
+    },
+    "java/jdk/conf/security/policy/limited/default_local.policy": {
+      "bytes": 647,
+      "sha256": "2b2627548e61316150d47ffc3e6cad465ca05b3cccd4785eb7d21aa7baa0f441"
+    },
+    "java/jdk/conf/security/policy/limited/default_US_export.policy": {
+      "bytes": 146,
+      "sha256": "758b930a526fc670ab7537f8c26321527050a31f5f42149a2dda623c56a0a1a9"
+    },
+    "java/jdk/conf/security/policy/limited/exempt_local.policy": {
+      "bytes": 566,
+      "sha256": "8c3d7648abcd95a272ce12db870082937f4d7f6878d730d83cb7fbb31eb8b2c9"
+    },
+    "java/jdk/conf/security/policy/README.txt": {
+      "bytes": 2390,
+      "sha256": "6da0747334b0fea7592fd92614b2bbc8b126535e129b1fee483774d914e98eb5"
+    },
+    "java/jdk/conf/security/policy/unlimited/default_local.policy": {
+      "bytes": 193,
+      "sha256": "8d8a318e6d90dfd7e26612d2b6385aa704f686ca6134c551f8928418d92b851a"
+    },
+    "java/jdk/conf/security/policy/unlimited/default_US_export.policy": {
+      "bytes": 146,
+      "sha256": "758b930a526fc670ab7537f8c26321527050a31f5f42149a2dda623c56a0a1a9"
+    },
+    "java/jdk/conf/sound.properties": {
+      "bytes": 1210,
+      "sha256": "299c2360b6155eb28990ec49cd21753f97e43442fe8fab03e04f3e213df43a66"
+    },
+    "java/jdk/legal/java.base/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 2114,
+      "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916"
+    },
+    "java/jdk/legal/java.base/aes.md": {
+      "bytes": 1444,
+      "sha256": "45c6d4da48325edfbff3dcf71c704e504c057904435ed23c6d57046d551eb69d"
+    },
+    "java/jdk/legal/java.base/asm.md": {
+      "bytes": 1582,
+      "sha256": "683be15695bd248272d60f5b7fbe5e126a935ea6bf231a624a9aa164733e1d1d"
+    },
+    "java/jdk/legal/java.base/ASSEMBLY_EXCEPTION": {
+      "bytes": 1514,
+      "sha256": "75292f03bf23d3db7c985aecc191029b93883200721ed23ed34a2e601463df33"
+    },
+    "java/jdk/legal/java.base/c-libutl.md": {
+      "bytes": 1556,
+      "sha256": "bef40679922d6fdfb7e4ddb223ad6722300f6054ba737bbf6188d60fcec517f9"
+    },
+    "java/jdk/legal/java.base/cldr.md": {
+      "bytes": 9601,
+      "sha256": "19515e14a240e022640e95b61b5095127fa9690755950b4a2b0a02e783e08163"
+    },
+    "java/jdk/legal/java.base/icu.md": {
+      "bytes": 30197,
+      "sha256": "1bf28459c6e0af9f3429f4f8becd1668d6544055f8df240277456bc4b3d8a752"
+    },
+    "java/jdk/legal/java.base/LICENSE": {
+      "bytes": 19274,
+      "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726"
+    },
+    "java/jdk/legal/java.base/public_suffix.md": {
+      "bytes": 17783,
+      "sha256": "861de1e4992a7d28f1de25c73cd50d26a94779ebd749c0643fecfa56442c3429"
+    },
+    "java/jdk/legal/java.base/siphash.md": {
+      "bytes": 8256,
+      "sha256": "5a792b5a74ad2a5f3d6a7ad8b7a841116e58a772c18bc6e392320a365b222c76"
+    },
+    "java/jdk/legal/java.base/unicode.md": {
+      "bytes": 9078,
+      "sha256": "6f72f10d166b2c2e8a395e03e734c5afc852b59aeca73ced124f6b9c96268d53"
+    },
+    "java/jdk/legal/java.base/wepoll.md": {
+      "bytes": 1454,
+      "sha256": "3ac2992770080453b98c42afa807ba4b2c1738ef756b92a55c645f55e7df48f0"
+    },
+    "java/jdk/legal/java.base/zlib.md": {
+      "bytes": 1010,
+      "sha256": "c9c70c36a1f0325e8788771906202d42ba6ab4205caca44ec0f665707e83226b"
+    },
+    "java/jdk/legal/java.datatransfer/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/java.datatransfer/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/java.datatransfer/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/java.desktop/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/java.desktop/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/java.desktop/colorimaging.md": {
+      "bytes": 167,
+      "sha256": "04d61e3e8e71dd452ebe52008af5378d9f6640d14578aeb515dc5375973b0189"
+    },
+    "java/jdk/legal/java.desktop/freetype.md": {
+      "bytes": 30465,
+      "sha256": "553e804baecb7de7129d77c7259a6b70037d1893f1c600b41b35201695fb7758"
+    },
+    "java/jdk/legal/java.desktop/giflib.md": {
+      "bytes": 1689,
+      "sha256": "206aab89ec75968e48a6a1ed6df7d8b9bfb7aea12cbe4c9345d93e5d97460a25"
+    },
+    "java/jdk/legal/java.desktop/harfbuzz.md": {
+      "bytes": 3629,
+      "sha256": "5ec7cba7f8e7fc3a089213140aab6fa1b3bd5bf8a91bf8bddb3b8d315fc5f7d0"
+    },
+    "java/jdk/legal/java.desktop/jpeg.md": {
+      "bytes": 3474,
+      "sha256": "c1dfb9719a71ad9f861f8728550542d681e25c8ef40e6393606e6e2a0c1d653a"
+    },
+    "java/jdk/legal/java.desktop/lcms.md": {
+      "bytes": 2654,
+      "sha256": "843f9f6fa9c3f8109fcf4d5fe74caf7f2ae8e9bcd92238e4aff2d428c932b24b"
+    },
+    "java/jdk/legal/java.desktop/libpng.md": {
+      "bytes": 7519,
+      "sha256": "f73afb394792f3aeecd959e89487603677a430e56b44eba596d8b572accfd540"
+    },
+    "java/jdk/legal/java.desktop/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/java.desktop/mesa3d.md": {
+      "bytes": 5732,
+      "sha256": "63f4e6f75caebbccb95d903fb43e46ac7111b3624d0a34f146b276d7d9e7b152"
+    },
+    "java/jdk/legal/java.logging/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/java.logging/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/java.logging/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/java.management/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/java.management/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/java.management/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/java.net.http/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/java.net.http/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/java.net.http/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/java.prefs/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/java.prefs/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/java.prefs/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/java.rmi/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/java.rmi/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/java.rmi/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/java.sql/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/java.sql/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/java.sql/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/java.transaction.xa/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/java.transaction.xa/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/java.transaction.xa/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/java.xml/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/java.xml/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/java.xml/bcel.md": {
+      "bytes": 11196,
+      "sha256": "cd578186ad93de46cca29ec8ace2b11f9da751987f3f140e6095c528596cc8c1"
+    },
+    "java/jdk/legal/java.xml/dom.md": {
+      "bytes": 3761,
+      "sha256": "6686e8877667584a3a7c07344baadca1a03e29f677162d87c3c0811e990d1148"
+    },
+    "java/jdk/legal/java.xml/jcup.md": {
+      "bytes": 1448,
+      "sha256": "8d5dcfdf50455a3c34c753a98f21e953248af200415a9084e3f102cb6c43b8bf"
+    },
+    "java/jdk/legal/java.xml/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/java.xml/xalan.md": {
+      "bytes": 13477,
+      "sha256": "c27eb875da4be683d4d7422be986e5e30f636ede31958ff1d39f9cd6109e7a00"
+    },
+    "java/jdk/legal/java.xml/xerces.md": {
+      "bytes": 11848,
+      "sha256": "4a6bf6b367193ee68681cb2d9fed30ffc5d62dd2d477bd62e0271707d71b3244"
+    },
+    "java/jdk/legal/jdk.charsets/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/jdk.charsets/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/jdk.charsets/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/jdk.crypto.ec/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/jdk.crypto.ec/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/jdk.crypto.ec/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/jdk.jsobject/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/jdk.jsobject/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/jdk.jsobject/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/jdk.management/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/jdk.management/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/jdk.management/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/jdk.unsupported/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/jdk.unsupported/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/jdk.unsupported/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/legal/jdk.xml.dom/ADDITIONAL_LICENSE_INFO": {
+      "bytes": 49,
+      "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9"
+    },
+    "java/jdk/legal/jdk.xml.dom/ASSEMBLY_EXCEPTION": {
+      "bytes": 44,
+      "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a"
+    },
+    "java/jdk/legal/jdk.xml.dom/LICENSE": {
+      "bytes": 33,
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192"
+    },
+    "java/jdk/lib/classlist": {
+      "bytes": 78927,
+      "sha256": "bee5fb44a1db38097034c3e6f85af40c76df6da815f75d5fe782ff0d296081c0"
+    },
+    "java/jdk/lib/fontconfig.bfc": {
+      "bytes": 4836,
+      "sha256": "c7e2e76b908cb6330823e698889943c162e9861a4575501cbb59c9b830158ab0"
+    },
+    "java/jdk/lib/fontconfig.properties.src": {
+      "bytes": 12612,
+      "sha256": "74e6c464ae1e63983ada241869fdc66ef8c28cef403ee2301e0a90db9555b00c"
+    },
+    "java/jdk/lib/jrt-fs.jar": {
+      "bytes": 110124,
+      "sha256": "45fc41e80103af6ac9e9dd1403c9228271b77a9719f262e96a800486b9646952"
+    },
+    "java/jdk/lib/jvm.cfg": {
+      "bytes": 29,
+      "sha256": "aa9efb969444c1484e29adecab55a122458090616e766b2f1230ef05bc3867e0"
+    },
+    "java/jdk/lib/modules": {
+      "bytes": 52946970,
+      "sha256": "8a53d0bbee14361432c9226c8e6b25bb124962feb721c5e7e3673a334e732bf7"
+    },
+    "java/jdk/lib/psfont.properties.ja": {
+      "bytes": 3793,
+      "sha256": "5a4bd51b969bf187ff86d94f4a71fdfbfa602762975fa3c73d264b4575f7c78f"
+    },
+    "java/jdk/lib/psfontj2d.properties": {
+      "bytes": 11390,
+      "sha256": "780c565d5af3ee6f68b887b75c041cdf46a0592f67012f12eeb691283e92630a"
+    },
+    "java/jdk/lib/security/blocked.certs": {
+      "bytes": 2527,
+      "sha256": "583500b76965eb54b03493372989ab4d3426f85462d1db232c5ae6706a4d6c58"
+    },
+    "java/jdk/lib/security/cacerts": {
+      "bytes": 153428,
+      "sha256": "98d34a90fca2688ef5674862d2a484e09e5ca25d2f07c5d654aa28f1581f3419"
+    },
+    "java/jdk/lib/security/default.policy": {
+      "bytes": 11380,
+      "sha256": "69790a79bb9d4bef6b544c1878410bfa0c6a92171834c188772a0ba1ca8c0d95"
+    },
+    "java/jdk/lib/security/public_suffix_list.dat": {
+      "bytes": 229254,
+      "sha256": "37e71e43c8605f29b9072f152d0ea4708735cdf335a5b68b2bc2f875760806c3"
+    },
+    "java/jdk/lib/tzdb.dat": {
+      "bytes": 102956,
+      "sha256": "5906b44e25a8a730131d7ba1beb5d15af27043f6536f1a169ca8a5d8b8bed8f8"
+    },
+    "java/jdk/lib/tzmappings": {
+      "bytes": 22190,
+      "sha256": "b41575b332809b37ad423bdca30c7c48cdef3d82f82fa9d534781a6f15d6a2ab"
+    },
+    "java/jdk/NOTICE": {
+      "bytes": 2400,
+      "sha256": "c02756bcd9fa8191bf0fda4451bc018414dd44ee35bf09922c24377a475e4b5a"
+    },
+    "java/jdk/release": {
+      "bytes": 262,
+      "sha256": "eca86a8d1b1e89f87fede799b12209c834974623eb30807e6f644a9477f51bc8"
+    },
+    "java/jdk/venture-modules.txt": {
+      "bytes": 177,
+      "sha256": "e345ef2516a939797d164ef6087505e25254ad1b31161ebbf2444c4c939cb261"
+    },
+    "java/venture-java.exe": {
+      "bytes": 800768,
+      "sha256": "c3694bad0b972b957c3ca3373242bc0e999b4d7e0d9ce0018a780a6061d5f4ec"
+    },
+    "layoutlib.json": {
+      "bytes": 220,
+      "sha256": "9163c6bd5809655afbf60560dc3e447096fbeb0ad6b2d8a5e0141fea17c65b42"
+    },
+    "libEGL.dll": {
+      "bytes": 502272,
+      "sha256": "7245b694cf127277e5f97674c6e71a28a16afe0a6c3b0691099365b5ae49e14e"
+    },
+    "libGLESv2.dll": {
+      "bytes": 6661120,
+      "sha256": "5097a85caac71149bf82ef01b0a0bdc69395528b97d04df38f3353f81308e8ce"
+    },
+    "LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "licenses/angle/LICENSE": {
+      "bytes": 1675,
+      "sha256": "54aff7276217df9f6b5181613999d208c9e40d2b1d51bf55217837e6871a4a63"
+    },
+    "licenses/angle/src/third_party/volk/LICENSE.md": {
+      "bytes": 1085,
+      "sha256": "fc0fab6ee933cc00fbade71121e159c88e3d4ce22365f3ceedba10e4d458c28c"
+    },
+    "licenses/angle/third_party/abseil-cpp/LICENSE": {
+      "bytes": 11564,
+      "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603"
+    },
+    "licenses/angle/third_party/astc-encoder/src/LICENSE.txt": {
+      "bytes": 10314,
+      "sha256": "a2aea85fac9ba9ed4985fe513d2b0d321c87a02c2a447c65f8e59dcfe79f55ed"
+    },
+    "licenses/angle/third_party/perfetto/LICENSE": {
+      "bytes": 15275,
+      "sha256": "6bef87f6b4eda6c3cf0f42f780967e192df6412e4933f0ffb106638629aa3364"
+    },
+    "licenses/angle/third_party/spirv-headers/src/LICENSE": {
+      "bytes": 24005,
+      "sha256": "841a6e68e16bfc98db8eca98d7002d4f2b508c56ce865fd6f1726be30ed489eb"
+    },
+    "licenses/angle/third_party/spirv-tools/src/LICENSE": {
+      "bytes": 11560,
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    "licenses/angle/third_party/vulkan-headers/src/LICENSE.md": {
+      "bytes": 514,
+      "sha256": "a2d4407962c909f84807774cbfe9fad05a1ebe972472c08ed5ad43d482afd288"
+    },
+    "licenses/angle/third_party/vulkan_memory_allocator/LICENSE.txt": {
+      "bytes": 1118,
+      "sha256": "2f4916bd127e21a3d5cfe77bcb38266322e73d98824e5c3b2a74e9667ce8a6a8"
+    },
+    "licenses/angle/third_party/zlib/LICENSE": {
+      "bytes": 1024,
+      "sha256": "439c75ab12b340c5362b9d4b08ff05ec3a4d0eb7667a6fff49a9b16d8795c78e"
+    },
+    "licenses/angle/xxhash.txt": {
+      "bytes": 1661,
+      "sha256": "c1ac3dce03d7380e184f29bec10aae9e7dd3bad080544b8ac6dacfcbba0d0f5b"
+    },
+    "licenses/asm/LICENSE-9.5.txt": {
+      "bytes": 1651,
+      "sha256": "34b8dd2e1b4b5f822ba633602676297fa82328d9438ba4d7336ec7393d212e06"
+    },
+    "licenses/asm/LICENSE-9.8.txt": {
+      "bytes": 1651,
+      "sha256": "34b8dd2e1b4b5f822ba633602676297fa82328d9438ba4d7336ec7393d212e06"
+    },
+    "licenses/bionic.txt": {
+      "bytes": 1425,
+      "sha256": "18903687aa31b3a1647e261c9788bf807d53492dfa9c34024d7cdd35833695c9"
+    },
+    "licenses/boost_headers/LICENSE_1_0.txt": {
+      "bytes": 1338,
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    "licenses/curl/COPYING": {
+      "bytes": 1088,
+      "sha256": "e18f1989333b70044b2adfb7dc2f905d0119dbdcac3bc9f4bc9d540e3a29de5b"
+    },
+    "licenses/ffmpeg/dav1d.txt": {
+      "bytes": 1317,
+      "sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5"
+    },
+    "licenses/ffmpeg/LGPL-2.1.txt": {
+      "bytes": 26517,
+      "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+    },
+    "licenses/ffmpeg/nv-codec-headers.txt": {
+      "bytes": 2461,
+      "sha256": "3a163da5a02f2e4e80628a3800144eacf02432ccda0900b9392335dae380dcb1"
+    },
+    "licenses/ffmpeg/SOURCE.txt": {
+      "bytes": 479,
+      "sha256": "4ccaaaa9a1b19d3e08c25c2f992ffc1053b99d7eaeaf3fc492db467aa274b897"
+    },
+    "licenses/ffmpeg/venture-ffmpeg.json": {
+      "bytes": 25994,
+      "sha256": "c19c4a9e4d95d2659fc08a2ed22cb502a4c110c722353d295b8a5bde2e9d6284"
+    },
+    "licenses/ffmpeg/video-decode.patch": {
+      "bytes": 3276,
+      "sha256": "ed28eadc926a6f523257cf1bced184ca65f2d321a98fe8c488b26ad1edaabf08"
+    },
+    "licenses/fmt/LICENSE": {
+      "bytes": 1431,
+      "sha256": "07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8"
+    },
+    "licenses/freetype/bdflib.txt": {
+      "bytes": 1255,
+      "sha256": "70c316b9a914385a6b1e7e19d85162210c187e863e43d5ffcf9735e87e9bef0c"
+    },
+    "licenses/freetype/docs/FTL.TXT": {
+      "bytes": 6743,
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+    },
+    "licenses/freetype/ft-hb-ft.txt": {
+      "bytes": 1173,
+      "sha256": "1f5c358180bfe45ffb788bf7a4fb752c13ae000d543e2fa05f3bcd2b7e5e08bd"
+    },
+    "licenses/freetype/fthash.txt": {
+      "bytes": 1255,
+      "sha256": "62700acf8f3bc2d761b2fe3a5b390f700e665d65b89d361a640521c26aeeaad8"
+    },
+    "licenses/freetype/LICENSE.TXT": {
+      "bytes": 2149,
+      "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b"
+    },
+    "licenses/freetype/NOTICE.txt": {
+      "bytes": 65,
+      "sha256": "8f32cfc2dfa2127248e125c2fce811876301630d625dbfe23cb9224edb00c5be"
+    },
+    "licenses/freetype/pcfread.txt": {
+      "bytes": 1171,
+      "sha256": "fc1b7eb59df46bd7418d1290ee21b19d97b4cdd3aef0a1a9848c7a3d2c53067e"
+    },
+    "licenses/gfxstream/LICENSE": {
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "licenses/imgui/LICENSE.txt": {
+      "bytes": 1083,
+      "sha256": "173506a2d6f7fb67990d257fb2507f188690eca39060c39469ae7bef43aae2a3"
+    },
+    "licenses/kxml2.txt": {
+      "bytes": 1170,
+      "sha256": "d184126378e5d812ca00fcd101ee694032c0f5100d2a5b2d110965ee66c6a9b6"
+    },
+    "licenses/llvm/clang-LICENSE.txt": {
+      "bytes": 15140,
+      "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47"
+    },
+    "licenses/llvm/LICENSE.txt": {
+      "bytes": 15141,
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    "licenses/llvm/lld-LICENSE.txt": {
+      "bytes": 15138,
+      "sha256": "f7891568956e34643eb6a0db1462db30820d40d7266e2a78063f2fe233ece5a0"
+    },
+    "licenses/llvm/mingw-COPYING": {
+      "bytes": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+    },
+    "licenses/llvm/mingw-COPYING.MinGW-w64-runtime.txt": {
+      "bytes": 12155,
+      "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+    },
+    "licenses/llvm/mingw-COPYING.MinGW-w64.txt": {
+      "bytes": 5905,
+      "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+    },
+    "licenses/llvm/mingw-COPYING.winpthreads.txt": {
+      "bytes": 2883,
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+    },
+    "licenses/llvm/mingw-COPYING.winstorecompat.txt": {
+      "bytes": 1099,
+      "sha256": "fa7368d1f93d890c173177475d8ec7aff265a7d08f1f364d66f74d138978ce36"
+    },
+    "licenses/llvm-runtime/LICENSE.TXT": {
+      "bytes": 15141,
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    "licenses/mcl/LICENSE": {
+      "bytes": 1066,
+      "sha256": "63343a4ec1a8ae9a0183dafe2663c1ea5a95eb583c1447ec2e93c9c9f02817ee"
+    },
+    "licenses/mimalloc/LICENSE": {
+      "bytes": 1096,
+      "sha256": "82ade5d7d9b029044b5fbbc326207fc47c2d44ee4dd71e8a559c36d728217de9"
+    },
+    "licenses/miniz/LICENSE": {
+      "bytes": 1184,
+      "sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3"
+    },
+    "licenses/nanosvg/LICENSE.txt": {
+      "bytes": 880,
+      "sha256": "e82bc3dd03400aecabe12201219ba14750dbc4b36faab58663a7a6068548d372"
+    },
+    "licenses/nlohmann_json/LICENSE.MIT": {
+      "bytes": 1076,
+      "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+    },
+    "licenses/openxr_sdk/LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "licenses/robin_map/LICENSE": {
+      "bytes": 1102,
+      "sha256": "11f2c685ba565a31aef1219f63a7a8845602c97bff70016b9e3278dfe51a2ec5"
+    },
+    "licenses/sdl3/LICENSE.txt": {
+      "bytes": 884,
+      "sha256": "97f35b302b361680ec1e891e95d2d52097bb95abff361434916d99dc1305f127"
+    },
+    "licenses/stb/LICENSE": {
+      "bytes": 2510,
+      "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+    },
+    "licenses/THIRD_PARTY_NOTICES.md": {
+      "bytes": 10003,
+      "sha256": "63a0c3d9e5372cfdafd4bb41e56cf96ebab7a2de5a570717836a7b0cddab20fb"
+    },
+    "licenses/unicode.txt": {
+      "bytes": 2044,
+      "sha256": "c7b2d65afc72a3cf12912342bd1cc75d0dadb570eaa0308a254013518f8a74ad"
+    },
+    "licenses/utf8proc/LICENSE.md": {
+      "bytes": 5125,
+      "sha256": "3b510150d34f248a221bb88e1d811238d6c6c18b51231822c42974c39bb07256"
+    },
+    "licenses/venture/0BSD.txt": {
+      "bytes": 651,
+      "sha256": "14ef8e5ce8e564bbbe28bc7a306de80c786124de34955b2b4e868cb64bbe9faa"
+    },
+    "licenses/venture/MIT.txt": {
+      "bytes": 1103,
+      "sha256": "883193c1565fba8c4efc897d972178b6ea30918d194001bfe1a1705a931a5cd9"
+    },
+    "licenses/venture_astcenc/LICENSE.txt": {
+      "bytes": 10139,
+      "sha256": "494accc32e50eb523a0e384d0ae6d4b702db867a89d6971216760e92b240ee12"
+    },
+    "licenses/venture_vulkan_headers/LICENSES/Apache-2.0.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "licenses/venture_vulkan_headers/LICENSES/MIT.txt": {
+      "bytes": 1084,
+      "sha256": "1ca3502222d967f3be5751c55f6b7ee735b5383909c3b501495f54b216dbf227"
+    },
+    "licenses/venture_xr_headers/LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "licenses/venture_zlib_ng/LICENSE.md": {
+      "bytes": 867,
+      "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee"
+    },
+    "licenses/webp/COPYING": {
+      "bytes": 1496,
+      "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+    },
+    "licenses/webp/PATENTS": {
+      "bytes": 1436,
+      "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c"
+    },
+    "licenses/xbyak/COPYRIGHT": {
+      "bytes": 1501,
+      "sha256": "7e411d5c5d38501a504843f58afb6824439c828872b35d2ff1e892e73fd1a30d"
+    },
+    "licenses/zlib/LICENSE": {
+      "bytes": 1002,
+      "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243"
+    },
+    "steam-portraits.json": {
+      "bytes": 6822,
+      "sha256": "2ff8d37cd44d9c9557781688b28e46620995fe6c970d3324958cd2fe3facbab3"
+    },
+    "swresample-6.dll": {
+      "bytes": 144896,
+      "sha256": "ac0db4bab53f4403245cf13a9d603932622a2b9ed343dbc60a3bd5ea4ce6daca"
+    },
+    "swscale-9.dll": {
+      "bytes": 1747968,
+      "sha256": "d7a15aa67dba2496c1e80fc32a9bc1b94d5aa2a59853f0a5d7c87e89553b1776"
+    },
+    "venture-framework-2d.jar": {
+      "bytes": 1200246,
+      "sha256": "17cfd0b6587ff087bf0d6e130c8ce9d507e5393752883b34b6f5111bf1e026e9"
+    },
+    "venture-framework.jar": {
+      "bytes": 10989157,
+      "sha256": "c74df95ca5528e616530796734c0e451243fe8612132116caedb1e0f80b3796f"
+    },
+    "venture-java-bridge.jar": {
+      "bytes": 12008,
+      "sha256": "623dd8fb4127d720fce2a48a561c0abd2c759dae20f4993de700707d012763ab"
+    },
+    "venture-runtime.exe": {
+      "bytes": 33665536,
+      "sha256": "116f429d09bf81e317813f29e7ee13db21a9686da338e0d0e127ae0439b65d5f"
+    },
+    "venture.exe": {
+      "bytes": 9730560,
+      "sha256": "de08048a2bbadcb8faa89a15fe5c9404230b692458437c5f06193f7eed2cb88d"
+    }
+  }
+}
