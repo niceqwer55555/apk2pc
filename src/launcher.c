@@ -321,7 +321,7 @@ static int load_config(const wchar_t *dir, Config *c) {
 
 /* ------------------------------- logging -------------------------------- */
 static wchar_t g_log_path[MAXP];
-static int g_console = 0;
+static int g_console = 1; /* show a console by default so double-clicking gives visible feedback */
 static void log_line(const char *line) {
   FILE *f = _wfopen(g_log_path, L"a");
   if (f) {
@@ -947,6 +947,7 @@ int wmain(int argc, wchar_t **argv) {
   for (int i = 1; i < argc; ++i) {
     const wchar_t *a = argv[i];
     if (!wcscmp(a, L"--console")) g_console = 1;
+    else if (!wcscmp(a, L"--no-console")) g_console = 0;
     else if (!wcscmp(a, L"--info")) show_info = 1;
     else if (!wcscmp(a, L"--check")) check_only = 1;
     else if (!wcscmp(a, L"--install")) install_only = 1;
@@ -957,7 +958,21 @@ int wmain(int argc, wchar_t **argv) {
     else if (!wcscmp(a, L"--venture") && i + 1 < argc) venture_override = argv[++i];
   }
   if (getenv("APK2PC_CONSOLE")) g_console = 1;
-  if (g_console && !GetConsoleWindow()) { AllocConsole(); SetConsoleOutputCP(CP_UTF8); }
+  if (g_console && !GetConsoleWindow()) {
+    AllocConsole();
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+    /* Redirect stdio to the newly allocated console when launched with -mwindows. */
+    FILE *fp = NULL;
+    freopen_s(&fp, "CONOUT$", "w", stdout);
+    freopen_s(&fp, "CONOUT$", "w", stderr);
+    SetConsoleTitleW(L"APK2PC · 游戏启动器");
+  }
+  if (g_console) {
+    say("========================================================");
+    say("APK2PC 启动器已运行 · 正在准备游戏，请稍候...");
+    say("========================================================");
+  }
 
   Config c;
   if (!load_config(g_base_dir, &c)) {
@@ -1071,6 +1086,7 @@ int wmain(int argc, wchar_t **argv) {
   _snwprintf(params, MAXP - 1, L"--offline play \"%s\" --as local", w_play_id);
   params[MAXP - 1] = 0;
   say("Launching '%s' in Venture without a Meta account...", c.app_name);
+  say("游戏已启动，画面将显示在 VR 头显中；此窗口可最小化，关闭它不会退出游戏。");
   if (dry_run) { say("[dry-run] %s %s", venture, params); free(w_play_id); return 0; }
   DeleteFileW(log_game);
   rc = run_process(venture, params, log_game);
