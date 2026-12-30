@@ -84,8 +84,8 @@ def parse_string_pool(buf: bytes, off: int, size: int) -> StringPool:
             continue
         try:
             if utf8:
-                n, p = _varint(buf, p)
-                _, p = _varint(buf, p)  # utf16 length
+                _, p = _varint(buf, p)  # utf16 length (code units)
+                n, p = _varint(buf, p)  # utf8 byte length
                 end = min(p + n, limit)
                 pool.strings.append(buf[p:end].decode("utf-8", "replace"))
             else:
