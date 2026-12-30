@@ -234,6 +234,7 @@ typedef struct {
   char framework[32]; /* quest | openxr | hvr | generic */
   int steamvr;
   int prepare; /* first-run JIT / DEX warm-up (Venture --prepare) */
+  int android_2d; /* enable Venture Android 2D support (layoutlib) for 2D UI games */
 } Config;
 
 static void json_unescape(const char *src, char *dst, size_t cap) {
@@ -311,6 +312,7 @@ static int load_config(const wchar_t *dir, Config *c) {
   json_string(json, "framework", c->framework, sizeof(c->framework));
   c->steamvr = json_bool(json, "steamvr", 1);
   c->prepare = json_bool(json, "prepare", 1);
+  c->android_2d = json_bool(json, "android_2d", 0);
   free(json);
   return 1;
 }
@@ -1058,6 +1060,11 @@ int wmain(int argc, wchar_t **argv) {
     error_box("config.json is missing. Re-run the APK2PC converter.");
     return 1;
   }
+  /* Only games that use Android 2D-only UI classes (e.g. WindowInsetsAnimation-
+   * ControlListener) need Venture's layoutlib framework. Setting this globally
+   * would force pure 3D VR games into a 2D panel, so enable it per-game via
+   * config.json's android_2d flag. */
+  if (c.android_2d) SetEnvironmentVariableW(L"VENTURE_ANDROID_2D", L"1");
   wchar_t apk[MAXP], icon[MAXP];
   path_join(apk, MAXP, g_base_dir, to_wide(c.apk[0] ? c.apk : "game/app.apk"));
   path_join(icon, MAXP, g_base_dir, to_wide(c.icon[0] ? c.icon : "icon.png"));
@@ -1068,7 +1075,7 @@ int wmain(int argc, wchar_t **argv) {
     say("version=%s", c.version_name);
     say("apk=%s (exists=%d)", c.apk, file_exists_w(apk));
     say("framework=%s", c.framework[0] ? c.framework : "quest");
-    say("steamvr=%d prepare=%d", c.steamvr, c.prepare);
+    say("steamvr=%d prepare=%d android_2d=%d", c.steamvr, c.prepare, c.android_2d);
     return 0;
   }
   if (add_steam) return add_to_steam(&c, self);

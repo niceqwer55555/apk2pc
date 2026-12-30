@@ -518,6 +518,34 @@ def bundle_single_exe(exe_path: Path, stage_dir: Path, runtime_dir: Path, packag
     return exe_path
 
 
+def needs_android_2d(apk: Path) -> bool:
+    """Detect whether the APK uses Android 2D-only UI classes that require
+    Venture's Android 2D support (layoutlib).
+
+    Venture's standard 3D OpenXR framework lacks certain Android 2D window/UI
+    classes (listed in android-2d-index.txt). When a game's launch Activity
+    touches one — e.g. android/view/WindowInsetsAnimationControlListener, the
+    exact class ChinaWander crashed on — Venture refuses to start unless
+    VENTURE_ANDROID_2D=1 is set and layoutlib is bundled. Checking these
+    specific 2D-window markers avoids false positives on pure 3D VR games that
+    merely reference camera2/Toast/etc. in their dex.
+    """
+    markers = (
+        b"android/view/WindowInsetsAnimationControlListener",
+        b"android/view/WindowInsetsController",
+    )
+    try:
+        with zipfile.ZipFile(apk) as z:
+            for name in z.namelist():
+                if re.match(r"classes\d*\.dex$", name):
+                    data = z.read(name)
+                    if any(m in data for m in markers):
+                        return True
+    except (OSError, zipfile.BadZipFile):
+        return False
+    return False
+
+
 def convert(apk: Path, out_root: Path | None, venture_cli: str | None,
             steamvr: bool, steam: str | None, obb_files: list[Path], no_copy: bool,
             single_file: bool = True, framework: str = "auto") -> dict:
@@ -533,6 +561,7 @@ def convert(apk: Path, out_root: Path | None, venture_cli: str | None,
         raise RuntimeError(
             f"'{info.app_name}' 是 {fw} 框架 / arm64={info.has_arm64}；离线 PC 转换仅支持 arm64-v8a 的 Quest/OpenXR 包。")
     do_prepare = not (fw == "openxr" and not info.has_dex)
+    android_2d = needs_android_2d(apk)
     title = safe_filename(info.app_name)
     target = (out_root or Path.cwd()) / f"{title}_PC"
     if target.exists():
@@ -596,6 +625,7 @@ def convert(apk: Path, out_root: Path | None, venture_cli: str | None,
         "abis": info.abis,
         "framework": fw,
         "prepare": do_prepare,
+        "android_2d": android_2d,
     }
     (target / "config.json").write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (target / "添加至SteamVR.bat").write_text(
@@ -646,6 +676,7 @@ def convert(apk: Path, out_root: Path | None, venture_cli: str | None,
         "abis": info.abis,
         "framework": fw,
         "prepare": do_prepare,
+        "android_2d": android_2d,
         "output": str(final_output),
         "exe": str(exe_for_steam),
         "single_file": single_file,
