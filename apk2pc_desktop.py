@@ -20,7 +20,15 @@ import traceback
 from ctypes import wintypes
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+FROZEN = getattr(sys, "frozen", False)
+if FROZEN:
+    # In a packaged exe, bundled resources live in _MEIPASS while the user's
+    # exe (and its output folder) stays next to the original double-clicked file.
+    ROOT = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
+    EXE_DIR = Path(os.environ.get("APK2PC_EXE_DIR", str(Path(sys.executable).resolve().parent)))
+else:
+    ROOT = Path(__file__).resolve().parent
+    EXE_DIR = ROOT
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 from apk_meta import inspect_apk  # noqa: E402
@@ -36,7 +44,7 @@ if not (core.RUNTIME_DIR / "venture-cli.exe").is_file():
         core.BIN_DIR = _alt / "bin"
         core.RUNTIME_DIR = _alt / "runtime"
 
-OUTPUT_DIR = ROOT / "output"
+OUTPUT_DIR = EXE_DIR / "output"
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 gdi32 = ctypes.WinDLL("gdi32", use_last_error=True)
