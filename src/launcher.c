@@ -119,8 +119,9 @@ static void ensure_dirs(const wchar_t *dir) {
 /* ------------------------ self-extracting bundle ------------------------ */
 /* A bundled single-file exe ends with:
  *   [zip data] + "APK2PC01"(8) + uint64 zip_size + uint64 bundle_id
- * On first run the zip is extracted once into %LOCALAPPDATA%\APK2PC\APK2PC_<id>,
- * so subsequent double-clicks start immediately without re-extracting. */
+ * On first run the zip is extracted once into <exe_dir>\APK2PC_<id>
+ * (right next to this exe, NOT into %LOCALAPPDATA%), so subsequent double-clicks
+ * start immediately without re-extracting. */
 typedef struct { unsigned long long zip_size, bundle_id; } BundleInfo;
 
 static int read_bundle_trailer(const wchar_t *self, BundleInfo *bi, unsigned long long *self_size) {
@@ -146,19 +147,14 @@ static int read_bundle_trailer(const wchar_t *self, BundleInfo *bi, unsigned lon
   return 1;
 }
 
-static int extract_bundle(const wchar_t *self, const BundleInfo *bi,
+static int extract_bundle(const wchar_t *self, const wchar_t *exe_dir,
+                          const BundleInfo *bi,
                           unsigned long long self_size, wchar_t *cache_out) {
-  wchar_t base[MAXP];
-  DWORD len = GetEnvironmentVariableW(L"LOCALAPPDATA", base, MAXP);
-  if (!len || len >= MAXP) len = GetEnvironmentVariableW(L"TEMP", base, MAXP);
-  if (!len || len >= MAXP) return 0;
+  /* Extract right next to the double-clicked exe, into <exe_dir>\APK2PC_<id>. */
   wchar_t id[40];
   _snwprintf(id, 39, L"APK2PC_%016llX", bi->bundle_id);
   id[39] = 0;
-  wchar_t root[MAXP];
-  path_join(root, MAXP, base, L"APK2PC");
-  ensure_dirs(root);
-  path_join(cache_out, MAXP, root, id);
+  path_join(cache_out, MAXP, exe_dir, id);
   ensure_dirs(cache_out);
 
   char marker[128];
@@ -1013,10 +1009,10 @@ int wmain(int argc, wchar_t **argv) {
   if (read_bundle_trailer(self, &bi, &self_size)) {
     wchar_t cache[MAXP];
     if (g_console) {
-      fprintf(stdout, "正在解压内置运行时（首次运行或程序更新后需解压约 1.2 GB，请稍候）...\n");
+      fprintf(stdout, "首次运行或程序更新，正在解压到 exe 所在目录（约 1.2 GB，请稍候）...\n");
       fflush(stdout);
     }
-    if (!extract_bundle(self, &bi, self_size, cache)) {
+    if (!extract_bundle(self, dir, &bi, self_size, cache)) {
       MessageBoxW(NULL, L"Failed to unpack the bundled runtime. Check free disk space.",
                   L"APK2PC", MB_OK | MB_ICONERROR);
       return 1;
