@@ -318,6 +318,38 @@ static int load_config(const wchar_t *dir, Config *c) {
 /* ------------------------------- logging -------------------------------- */
 static wchar_t g_log_path[MAXP];
 static int g_console = 1; /* show a console by default so double-clicking gives visible feedback */
+
+/* Write UTF-8 text to the console as UTF-16 wide characters via WriteConsoleW,
+ * which is immune to the console code page / CRT locale (no more garbled CJK).
+ * Falls back to raw UTF-8 bytes if the handle is redirected (pipe/file). */
+static void console_write_utf8(const char *s) {
+  if (!g_console || !s) return;
+  HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+  if (h != INVALID_HANDLE_VALUE && h) {
+    wchar_t *w = to_wide(s);
+    DWORD n = (DWORD)wcslen(w), written = 0;
+    if (n && WriteConsoleW(h, w, n, &written, NULL)) { free(w); return; }
+    free(w);
+  }
+  fputs(s, stdout);
+  fflush(stdout);
+}
+static void console_line(const char *s) {
+  console_write_utf8(s);
+  console_write_utf8("\n");
+}
+/* Pick a font with CJK glyphs so Chinese renders cleanly in conhost. */
+static void setup_console_font(void) {
+  HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+  if (h == INVALID_HANDLE_VALUE || !h) return;
+  CONSOLE_FONT_INFOEX cfi;
+  memset(&cfi, 0, sizeof(cfi));
+  cfi.cbSize = sizeof(cfi);
+  if (GetCurrentConsoleFontEx(h, FALSE, &cfi)) {
+    wcscpy_s(cfi.FaceName, LF_FACESIZE, L"Microsoft YaHei");
+    SetCurrentConsoleFontEx(h, FALSE, &cfi);
+  }
+}
 static void log_line(const char *line) {
   FILE *f = _wfopen(g_log_path, L"a");
   if (f) {
@@ -328,17 +360,16 @@ static void log_line(const char *line) {
             tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec, line);
     fclose(f);
   }
-  if (g_console) {
-    fprintf(stdout, "%s\n", line);
-    fflush(stdout);
-  }
+  console_line(line);
 }
 static void error_box(const char *msg) {
   wchar_t *w = to_wide(msg);
   log_line(msg);
   if (g_console) {
-    fprintf(stderr, "ERROR: %s\n", msg);
-    fflush(stderr);
+    char prefixed[4352];
+    _snprintf(prefixed, sizeof(prefixed) - 1, "ERROR: %s", msg);
+    prefixed[sizeof(prefixed) - 1] = 0;
+    console_line(prefixed);
   } else {
     MessageBoxW(NULL, w, L"APK2PC", MB_OK | MB_ICONERROR);
   }
@@ -352,9 +383,9 @@ static int g_hold_console = 0;     /* keep console open after normal exit */
 
 static void hold_console_on_exit(void) {
   if (g_hold_console && g_console) {
-    fprintf(stdout, "\n--------------------------------------------------------\n");
-    fprintf(stdout, "游戏已结束。按任意键关闭此窗口，或直接点右上角 X 关闭。\n");
-    fflush(stdout);
+    console_line("");
+    console_line("--------------------------------------------------------");
+    console_line("游戏已结束。按任意键关闭此窗口，或直接点右上角 X 关闭。");
     getchar();
   }
 }
@@ -366,8 +397,8 @@ static BOOL WINAPI console_ctrl_handler(DWORD type) {
     if (g_game_job) TerminateJobObject(g_game_job, 0);
     if (g_game_proc) TerminateProcess(g_game_proc, 0);
     if (g_console) {
-      fprintf(stdout, "\n已关闭控制台，正在结束游戏...\n");
-      fflush(stdout);
+      console_line("");
+      console_line("已关闭控制台，正在结束游戏...");
     }
     ExitProcess(0);
   }
@@ -994,14 +1025,14 @@ int wmain(int argc, wchar_t **argv) {
     freopen_s(&fp, "CONOUT$", "w", stderr);
     freopen_s(&fp, "CONIN$", "r", stdin);
     SetConsoleTitleW(L"APK2PC · 游戏启动器");
+    setup_console_font();
   }
   if (g_console) {
     SetConsoleCtrlHandler(console_ctrl_handler, TRUE);
-    fprintf(stdout, "========================================================\n");
-    fprintf(stdout, "APK2PC 启动器已运行 · 正在准备游戏，请稍候...\n");
-    fprintf(stdout, "提示：关闭此窗口即可退出游戏。\n");
-    fprintf(stdout, "========================================================\n");
-    fflush(stdout);
+    console_line("========================================================");
+    console_line("APK2PC 启动器已运行 · 正在准备游戏，请稍候...");
+    console_line("提示：关闭此窗口即可退出游戏。");
+    console_line("========================================================");
   }
 
   BundleInfo bi;
@@ -1009,8 +1040,7 @@ int wmain(int argc, wchar_t **argv) {
   if (read_bundle_trailer(self, &bi, &self_size)) {
     wchar_t cache[MAXP];
     if (g_console) {
-      fprintf(stdout, "首次运行或程序更新，正在解压到 exe 所在目录（约 1.2 GB，请稍候）...\n");
-      fflush(stdout);
+      console_line("首次运行或程序更新，正在解压到 exe 所在目录（约 1.2 GB，请稍候）...");
     }
     if (!extract_bundle(self, dir, &bi, self_size, cache)) {
       MessageBoxW(NULL, L"Failed to unpack the bundled runtime. Check free disk space.",

@@ -1,0 +1,89 @@
+name: Build & Release (timestamp tag)
+
+# Manually triggered: compiles the C launchers, builds the single-file
+# self-extracting converter exe, packs the source code, and publishes
+# everything to a GitHub Release tagged with the current timestamp.
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: 'Optional release note'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up MinGW-w64 (gcc)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Generate timestamp tag
+        id: tag
+        shell: bash
+        run: |
+          TS="$(TZ=Asia/Shanghai date +'%Y%m%d-%H%M%S')"
+          echo "name=v${TS}" >> "$GITHUB_OUTPUT"
+          echo "Tag: v${TS}"
+
+      - name: Compile C launchers
+        shell: bash
+        run: |
+          GCC="/c/msys64/mingw64/bin/gcc.exe"
+          "$GCC" -O2 -s -municode -o apk2pc/bin/launcher_x64.exe \
+            src/launcher.c src/miniz.c -lshlwapi -lshell32
+          "$GCC" -O2 -s -municode -o "$RUNNER_TEMP/converter_launcher.exe" \
+            src/converter_launcher.c src/miniz.c -lshlwapi -lshell32
+          ls -la apk2pc/bin/launcher_x64.exe "$RUNNER_TEMP/converter_launcher.exe"
+
+      - name: Build single-file converter exe
+        shell: bash
+        env:
+          APK2PC_GCC: 'C:\msys64\mingw64\bin\gcc.exe'
+          APK2PC_BUILD_DIR: '${{ runner.temp }}\apk2pc_build'
+          APK2PC_OUT_EXE: '${{ github.workspace }}\APK2PC转换器.exe'
+        run: |
+          python src/build_converter.py
+          ls -la "APK2PC转换器.exe"
+
+      - name: Pack source code (exclude Venture runtime)
+        shell: bash
+        run: |
+          git archive --format=zip --output="APK2PC-source-${{ steps.tag.outputs.name }}.zip" \
+            HEAD -- ':!apk2pc/runtime'
+          ls -la "APK2PC-source-${{ steps.tag.outputs.name }}.zip"
+
+      - name: Create Release with timestamp tag
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: APK2PC ${{ steps.tag.outputs.name }}
+          body: |
+            Automated build of APK2PC offline PC converter.
+
+            ${{ github.event.inputs.note }}
+          files: |
+            APK2PC转换器.exe
+            APK2PC-source-${{ steps.tag.outputs.name }}.zip
+            apk2pc/bin/launcher_x64.exe
+          fail_on_unmatched_files: true

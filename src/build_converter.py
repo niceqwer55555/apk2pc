@@ -6,15 +6,20 @@ Steps:
 
 The resulting exe extracts itself to <exe_dir>\APK2PC on first double-click.
 """
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD = Path(r"D:\Personal\Temp\apk2pc_build")
-PY = Path(r"D:\Tools\python\3.10\python.exe")
-GCC = Path(r"D:\Tools\mingw64\bin\gcc.exe")
-OUT = ROOT / "output" / "APK2PC转换器.exe"
+# Overridable via env vars so the same script works locally and in CI.
+BUILD = Path(os.environ.get("APK2PC_BUILD_DIR", r"D:\Personal\Temp\apk2pc_build"))
+_DEFAULT_PY = Path(r"D:\Tools\python\3.10\python.exe")
+PY = Path(os.environ["APK2PC_PYTHON"]) if os.environ.get("APK2PC_PYTHON") else (
+    _DEFAULT_PY if _DEFAULT_PY.is_file() else Path(sys.executable))
+GCC = os.environ.get("APK2PC_GCC", r"D:\Tools\mingw64\bin\gcc.exe")
+OUT = Path(os.environ.get("APK2PC_OUT_EXE", str(ROOT / "output" / "APK2PC转换器.exe")))
 
 # apk2pc.py is loaded dynamically via spec_from_file_location from bundled data,
 # so PyInstaller cannot see its imports -- list them all as hidden imports.
@@ -28,7 +33,6 @@ HIDDEN_IMPORTS = [
 def main() -> None:
     dist = BUILD / "dist" / "APK2PC"
     if dist.exists():
-        import shutil
         shutil.rmtree(dist)
 
     cmd = [

@@ -51,6 +51,29 @@ static char *to_utf8(const wchar_t *w) {
   if (s) WideCharToMultiByte(CP_UTF8, 0, w, -1, s, n, NULL, NULL);
   return s ? s : strdup("");
 }
+/* Write UTF-16 wide chars directly to the console (code-page independent). */
+static void console_print(const wchar_t *s) {
+  HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+  if (h != INVALID_HANDLE_VALUE && h) {
+    DWORD n = (DWORD)wcslen(s), written = 0;
+    if (WriteConsoleW(h, s, n, &written, NULL)) return;
+  }
+  char *u8 = to_utf8(s);
+  fputs(u8, stdout);
+  fflush(stdout);
+  free(u8);
+}
+static void setup_console_font(void) {
+  HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+  if (h == INVALID_HANDLE_VALUE || !h) return;
+  CONSOLE_FONT_INFOEX cfi;
+  memset(&cfi, 0, sizeof(cfi));
+  cfi.cbSize = sizeof(cfi);
+  if (GetCurrentConsoleFontEx(h, FALSE, &cfi)) {
+    wcscpy_s(cfi.FaceName, LF_FACESIZE, L"Microsoft YaHei");
+    SetCurrentConsoleFontEx(h, FALSE, &cfi);
+  }
+}
 static void path_join(wchar_t *out, size_t cap, const wchar_t *a, const wchar_t *b) {
   _snwprintf(out, cap - 1, L"%s\\%s", a, b);
   out[cap - 1] = 0;
@@ -134,8 +157,10 @@ static int extract_bundle(const wchar_t *self, const wchar_t *exe_dir,
     if (same) return 1;
   }
 
-  fprintf(stdout, "首次运行，正在解压转换器到 exe 所在目录：\n  %ls\n（约 180 MB，请稍候）...\n", cache_out);
-  fflush(stdout);
+  wchar_t msg[MAXP];
+  _snwprintf(msg, MAXP - 1, L"首次运行，正在解压转换器到 exe 所在目录：\n  %ls\n（约 180 MB，请稍候）...\n", cache_out);
+  msg[MAXP - 1] = 0;
+  console_print(msg);
 
   /* Copy the appended zip out of our own executable. */
   wchar_t tmpzip[MAXP];
@@ -187,8 +212,7 @@ static int extract_bundle(const wchar_t *self, const wchar_t *exe_dir,
   DeleteFileW(tmpzip);
   if (!ok) return 0;
   write_all_w(ready, marker, strlen(marker));
-  fprintf(stdout, "解压完成，正在打开转换器...\n");
-  fflush(stdout);
+  console_print(L"解压完成，正在打开转换器...\n");
   return 1;
 }
 
@@ -207,21 +231,21 @@ int wmain(int argc, wchar_t **argv) {
   freopen_s(&fp, "CONOUT$", "w", stdout);
   freopen_s(&fp, "CONOUT$", "w", stderr);
   SetConsoleTitleW(L"APK2PC 转换器");
-  fprintf(stdout, "========================================================\n");
-  fprintf(stdout, "APK2PC 离线 PC 转换器\n");
-  fprintf(stdout, "========================================================\n");
-  fflush(stdout);
+  setup_console_font();
+  console_print(L"========================================================\n");
+  console_print(L"APK2PC 离线 PC 转换器\n");
+  console_print(L"========================================================\n");
 
   BundleInfo bi;
   unsigned long long self_size = 0;
   if (!read_bundle_trailer(self, &bi, &self_size)) {
-    fprintf(stderr, "错误：转换器包损坏，请重新下载完整 exe。\n");
+    console_print(L"错误：转换器包损坏，请重新下载完整 exe。\n");
     system("pause");
     return 1;
   }
   wchar_t cache[MAXP];
   if (!extract_bundle(self, exe_dir, &bi, self_size, cache)) {
-    fprintf(stderr, "错误：解压失败，请检查磁盘空间后重试。\n");
+    console_print(L"错误：解压失败，请检查磁盘空间后重试。\n");
     system("pause");
     return 1;
   }
@@ -229,7 +253,10 @@ int wmain(int argc, wchar_t **argv) {
   wchar_t gui[MAXP];
   path_join(gui, MAXP, cache, L"APK2PC.exe");
   if (!file_exists_w(gui)) {
-    fprintf(stderr, "错误：找不到转换器主程序 %ls\n", gui);
+    wchar_t emsg[MAXP];
+    _snwprintf(emsg, MAXP - 1, L"错误：找不到转换器主程序 %ls\n", gui);
+    emsg[MAXP - 1] = 0;
+    console_print(emsg);
     system("pause");
     return 1;
   }
@@ -249,7 +276,10 @@ int wmain(int argc, wchar_t **argv) {
   int ok = CreateProcessW(gui, cmd, NULL, NULL, FALSE, 0, NULL, cache, &si, &pi);
   free(cmd);
   if (!ok) {
-    fprintf(stderr, "错误：启动转换器失败 (GetLastError=%lu)\n", (unsigned long)GetLastError());
+    wchar_t emsg[256];
+    _snwprintf(emsg, 255, L"错误：启动转换器失败 (GetLastError=%lu)\n", (unsigned long)GetLastError());
+    emsg[255] = 0;
+    console_print(emsg);
     system("pause");
     return 1;
   }
